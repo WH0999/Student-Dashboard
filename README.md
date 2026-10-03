@@ -16,10 +16,10 @@ Studierenden einen strukturierten, personalisierbaren Überblick über den Studi
 
 ## 🛠️ Tech-Stack
 
-- **Frontend**: [z. B. React, Vue, TypeScript]
-- **Backend**: [z. B. Node.js, Express, Python Flask]
-- **Datenbank**: [z. B. PostgreSQL, MongoDB, SQLite]
-- **APIs**: [z. B. DB Navigator API für Bahnverbindungen, Moodle API]
+- **Frontend**: [z. B. React + Electron]
+- **Backend**: [z. B. RUST o. JAVA]
+- **Datenbank**: [SQLite]
+- **APIs**: [z. B. DB Navigator API für Bahnverbindungen, Moodle API, dhbw.app API bzw. ICAl]
 - **Weitere Tools**: [z. B. Git, Docker, Vite]
 
 > Hinweis: Tech-Stack nach euren tatsächlichen Entscheidungen anpassen.
@@ -28,9 +28,6 @@ Studierenden einen strukturierten, personalisierbaren Überblick über den Studi
 
 ### Voraussetzungen
 
-- Node.js (v18 oder höher)
-- npm oder pnpm
-- [Ggf. weitere Abhängigkeiten]
 
 ### Schritte
 
@@ -84,7 +81,7 @@ student-dashboard/
 
 ## 👥 Team
 
-- **Kristian Kleinschmidt** (2411594, TINF25CS1)
+- **Kristian Kleinschmidt**
 - **Julian Mennenöh**
 
 ## 📄 Lizenz
