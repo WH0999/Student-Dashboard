@@ -33,7 +33,7 @@ Studierenden einen strukturierten, personalisierbaren Überblick über den Studi
 
 ```bash
 # Repository klonen
-git clone [https://github.com/](https://github.com/)<euer-username>/student-dashboard.git
+git clone [https://github.com/](https://github.com/)wh/student-dashboard.git
 
 # In das Projektverzeichnis wechseln
 cd student-dashboard
