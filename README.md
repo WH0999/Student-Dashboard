@@ -16,11 +16,11 @@ Studierenden einen strukturierten, personalisierbaren Überblick über den Studi
 
 ## 🛠️ Tech-Stack
 
-- **Frontend**: [z. B. React + Electron]
-- **Backend**: [z. B. RUST o. JAVA]
-- **Datenbank**: [SQLite]
-- **APIs**: [z. B. DB Navigator API für Bahnverbindungen, Moodle API, dhbw.app API bzw. ICAl]
-- **Weitere Tools**: [z. B. Git, Docker, Vite]
+- **Frontend**: React + Electron
+- **Backend**: Rust
+- **Datenbank**: SQLite
+- **APIs**: dhbw.app, DB-API, ...
+- **Weitere Tools**: git, vscode
 
 > Hinweis: Tech-Stack nach euren tatsächlichen Entscheidungen anpassen.
 
