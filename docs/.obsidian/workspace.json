@@ -4,22 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "f7abcd8bb9b461a6",
+        "id": "caa3fb1f2473a1ee",
         "type": "tabs",
-        "dimension": 99.99999999999999,
         "children": [
           {
-            "id": "84ca2ac75050357b",
+            "id": "0980eb0772bff76a",
             "type": "leaf",
             "state": {
               "type": "split-diff-view",
               "state": {
-                "aFile": "docs/01 Projektstart.md",
-                "bFile": "docs/01 Projektstart.md",
+                "aFile": "docs/05 Iterativer Entwicklungszyklus.md",
+                "bFile": "docs/05 Iterativer Entwicklungszyklus.md",
                 "aRef": ""
               },
               "icon": "diff",
-              "title": "Diff: 01 Projektstart  (Working Tree)"
+              "title": "Diff: 05 Iterativer Entwicklungszyklus  (Working Tree)"
             }
           }
         ]
@@ -205,22 +204,23 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "84ca2ac75050357b",
+  "active": "0980eb0772bff76a",
   "lastOpenFiles": [
-    "Todos.base",
-    "templates/Task.md",
-    "tasks/Unbenannt.md",
-    "tasks/task 1.md",
+    "02 Problemstellung.md",
     "01 Projektstart.md",
+    "tasks/README.md updaten.md",
+    "Todos.base",
+    "05 Iterativer Entwicklungszyklus.md",
+    "Anforderungen.md",
+    "04 Entwicklungssetup.md",
+    "03 Lösungskonzept.md",
     "Fließdiagramm.jpeg",
+    "templates/Task.md",
+    "tasks/task 1.md",
     "tasks/task 2.md",
     "Kanban Konzept.md",
     "templates",
-    "02 Problemstellung.md",
     "tasks/Notiz 1.md",
-    "tasks",
-    "04 Entwicklungssetup.md",
-    "03 Lösungskonzept.md",
-    "05 Iterativer Entwicklungszyklus.md"
+    "tasks"
   ]
 }
