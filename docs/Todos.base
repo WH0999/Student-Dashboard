@@ -1,0 +1,24 @@
+views:
+  - type: kanban
+    name: Sicht
+    filters:
+      and:
+        - file.folder == "tasks"
+        - projekt == "Student Dashboard"
+        - typ == "Aufgabe"
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Backlog
+      - Bereit
+      - In Arbeit
+      - Review
+      - Erledigt
+    order:
+      - file.name
+      - phase
+      - verantwortlich
+      - prioritaet
+      - faellig
+    sort: []
