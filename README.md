@@ -55,7 +55,7 @@ npm run dev
 2. Eigene API-Keys und Datenbankverbindungen eintragen.
 
 ## 📁 Projektstruktur
-
+```
 student-dashboard/
 ├── src/
 │ ├── components/ # Wiederverwendbare UI-Komponenten
@@ -67,7 +67,7 @@ student-dashboard/
 ├── .env # Umgebungsvariablen (nicht committen!)
 ├── package.json # Projektdependencies
 └── README.md # Diese Datei
-
+```
 ## 🗺️ Roadmap
 
 - [ ] Grundgerüst des Dashboards erstellen
