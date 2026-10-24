@@ -4,21 +4,39 @@
     "type": "split",
     "children": [
       {
-        "id": "caa3fb1f2473a1ee",
+        "id": "04ade6fc7c83cdfe",
         "type": "tabs",
         "children": [
           {
-            "id": "0980eb0772bff76a",
+            "id": "18357c8c2a221205",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "image",
               "state": {
-                "aFile": "docs/05 Iterativer Entwicklungszyklus.md",
-                "bFile": "docs/05 Iterativer Entwicklungszyklus.md",
-                "aRef": ""
+                "file": "resources/Fließdiagramm.jpeg"
               },
-              "icon": "diff",
-              "title": "Diff: 05 Iterativer Entwicklungszyklus  (Working Tree)"
+              "icon": "lucide-image",
+              "title": "Fließdiagramm"
+            }
+          }
+        ]
+      },
+      {
+        "id": "565f384212c9a2ac",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c10bb80e4ebd4798",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Anforderungen.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Anforderungen"
             }
           }
         ]
@@ -160,6 +178,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "resources/Fließdiagramm.jpeg",
                 "followCursor": false,
                 "showSearch": true,
                 "searchQuery": ""
@@ -204,17 +223,56 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "0980eb0772bff76a",
+  "floating": {
+    "id": "f80962d7c010742d",
+    "type": "floating",
+    "children": [
+      {
+        "id": "dc9bdc41255ffc31",
+        "type": "window",
+        "children": [
+          {
+            "id": "c5526339443d2149",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "c5b27523dcc32f8c",
+                "type": "leaf",
+                "state": {
+                  "type": "image",
+                  "state": {
+                    "file": "resources/Fließdiagramm.jpeg"
+                  },
+                  "icon": "lucide-image",
+                  "title": "Fließdiagramm"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "x": -1490,
+        "y": -129,
+        "width": 1485,
+        "height": 899,
+        "maximize": false,
+        "zoom": 0
+      }
+    ]
+  },
+  "active": "9e7341aa0a3e7cd4",
   "lastOpenFiles": [
-    "02 Problemstellung.md",
-    "01 Projektstart.md",
-    "tasks/README.md updaten.md",
-    "Todos.base",
-    "05 Iterativer Entwicklungszyklus.md",
-    "Anforderungen.md",
-    "04 Entwicklungssetup.md",
     "03 Lösungskonzept.md",
-    "Fließdiagramm.jpeg",
+    "Anforderungen.md",
+    "resources/UI-Design Entwurf.png",
+    "resources",
+    "02 Problemstellung.md",
+    "04 Entwicklungssetup.md",
+    "01 Projektstart.md",
+    "Todos.base",
+    "resources/Fließdiagramm.jpeg",
+    "tasks/README.md updaten.md",
+    "05 Iterativer Entwicklungszyklus.md",
     "templates/Task.md",
     "tasks/task 1.md",
     "tasks/task 2.md",

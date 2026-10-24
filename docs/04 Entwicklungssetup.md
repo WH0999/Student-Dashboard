@@ -15,9 +15,13 @@ tags:
 
 ## Git/GitHub einrichten
 
+[WH0999/Student-Dashboard](https://github.com/WH0999/Student-Dashboard)
+
 ## Branching-Strategie definieren
 
 ## Issue-Board / Kanban aufsetzen
+
+[[Todos.base]]
 
 ## Coding Guidelines festlegen
 
