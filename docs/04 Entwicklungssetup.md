@@ -17,6 +17,8 @@ tags:
 
 [WH0999/Student-Dashboard](https://github.com/WH0999/Student-Dashboard)
 
+Kurzer Einstieg für Julian: [[Obsidian - Einstieg für Julian]].
+
 ## Branching-Strategie definieren
 
 Die Arbeitsweise ist in [[Zusammenarbeit mit Git und Obsidian - Konzept]] festgelegt. Die Einrichtung und die täglichen Befehle stehen in [[Zusammenarbeit mit Git und Obsidian - Anleitung]].

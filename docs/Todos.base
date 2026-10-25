@@ -59,6 +59,10 @@ views:
       - In Arbeit
       - Review
       - Erledigt
+    order:
+      - file.name
+      - prioritaet
+      - faellig
   - type: kanban
     name: Frontend
     filters:
