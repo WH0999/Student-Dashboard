@@ -1,9 +1,7 @@
-# Rust Build Artifacts
-/target
-**/target
+# SQLite
+*.db
+*.db-shm
+*.db-wal
 
-# Database
-.env
-./env
-.dashboard.db-*
-.dashboard.db
+# Rust
+target/
