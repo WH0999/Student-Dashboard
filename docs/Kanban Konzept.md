@@ -14,7 +14,9 @@ tags:
 
 ## Grundidee
 
-Eine konkrete Aufgabe entspricht einer Markdown-Notiz unter `Aufgaben/` im Vault. Die Phasennotizen bleiben unsere Gliederung; jede Aufgabe verweist über `phase` auf die passende Phase. Checklisten innerhalb einer Notiz sind Unteraufgaben und keine eigenen Karten.
+Eine konkrete Aufgabe entspricht einer Markdown-Notiz unter `tasks/` im Vault. Die Phasennotizen bleiben unsere Gliederung; jede Aufgabe verweist über `phase` auf die passende Phase. Checklisten innerhalb einer Notiz sind Unteraufgaben und keine eigenen Karten.
+
+Die parallele Arbeit mit Entwicklungsbranches, Worktrees und Reviews ist in [[Zusammenarbeit mit Git und Obsidian - Konzept]] festgelegt. Die konkreten Einrichtungsschritte stehen in [[Zusammenarbeit mit Git und Obsidian - Anleitung]].
 
 ## Eigenschaften einer Aufgabe
 
@@ -29,11 +31,13 @@ Eine konkrete Aufgabe entspricht einer Markdown-Notiz unter `Aufgaben/` im Vault
 | `faellig` | Datum | Optional; nur bei einem vereinbarten Termin |
 | `erstellt` | Datum | Datum beim Anlegen |
 
+Für die bereichsübergreifende Zusammenarbeit werden zusätzlich `bereich`, `branch` und `pull_request` eingeführt. Die genaue Bedeutung, erlaubten Werte und persönlichen Ansichten legt das verlinkte Arbeitskonzept fest; die einmalige Umstellung der bestehenden Vorlage und Base steht in der Anleitung.
+
 Die Phasennotizen verwenden zusätzlich `reihenfolge` als Zahl. Ihr `status` beschreibt den Planungsstand; nur Notizen mit `typ: Aufgabe` erscheinen auf dem Aufgabenboard.
 
 ## Board und Ansichten
 
-Vorschlag: `Aufgaben.base` im Hauptordner des Vaults mit Filtern auf den Ordner `Aufgaben/`, `projekt == "Student Dashboard"` und `typ == "Aufgabe"`.
+`Todos.base` liegt bereits im Hauptordner des Vaults und filtert auf den Ordner `tasks/`, `projekt == "Student Dashboard"` und `typ == "Aufgabe"`.
 
 - **Kanban:** Nach der Texteigenschaft `status` gruppieren; Spalten manuell als **Backlog → Bereit → In Arbeit → Review → Erledigt** anordnen.
 - **Tabelle:** Dieselben Aufgaben mit Phase, Status, Verantwortlichen, Priorität und Fälligkeit anzeigen.
@@ -42,17 +46,17 @@ Bases ist bereits aktiviert. Die native Kanban-Ansicht setzt **Obsidian 1.14 ode
 
 ## Gemeinsame Nutzung
 
-1. Neue Aufgabe unter `Aufgaben/` aus einer gemeinsamen Vorlage anlegen, `typ: Aufgabe`, Projekt und `status: Backlog` setzen; Phase verlinken.
+1. Neue Aufgabe unter `tasks/` aus der Vorlage `templates/Task.md` anlegen, `typ: Aufgabe`, Projekt und `status: Backlog` setzen; Phase verlinken.
 2. Ziel und ein kurzes Kriterium „Fertig, wenn …“ festhalten. Beim Einplanen Verantwortliche und Priorität ergänzen, dann auf **Bereit** setzen.
 3. Pro Person möglichst nur eine Aufgabe gleichzeitig **In Arbeit** halten; Blockaden in der Aufgabennotiz festhalten.
 4. Über **Review** gemeinsam prüfen und anschließend auf **Erledigt** setzen.
-5. Vor dem Bearbeiten den Branch aktualisieren und Änderungen anschließend über Git teilen. Den Status nur in der Aufgabennotiz pflegen; die Base zeigt denselben Stand automatisch.
+5. Vor dem Bearbeiten den Organisationsworktree aktualisieren und Änderungen anschließend über Git teilen. Den Status nur in der Aufgabennotiz pflegen; die Base zeigt denselben lokal gespeicherten Stand automatisch. Änderungen der anderen Person werden erst nach deren Push und dem eigenen Pull sichtbar.
 
-Die Vorlage liegt unter `Vorlagen/Aufgabe.md` und enthält bereits `typ: Aufgabe`, das Projekt und den Anfangsstatus. Sie erscheint wegen des Ordnerfilters nicht auf dem Board. Neue Karten zunächst über diese Vorlage unter `Aufgaben/` anlegen; die weiteren Eigenschaften werden durch den Plus-Knopf einer Kanban-Spalte nicht automatisch vollständig gesetzt.
+Die Vorlage liegt unter `templates/Task.md` und enthält bereits `typ: Aufgabe`, das Projekt und den Anfangsstatus. Sie erscheint wegen des Ordnerfilters nicht auf dem Board. Neue Karten zunächst über diese Vorlage unter `tasks/` anlegen; die weiteren Eigenschaften werden durch den Plus-Knopf einer Kanban-Spalte nicht automatisch vollständig gesetzt.
 
 ## Nächster Schritt
 
-Nach gemeinsamer Abstimmung die Aufgaben-Vorlage und `Aufgaben.base` anlegen. Dieses Dokument ist zunächst das Konzept; es wurden noch keine Aufgaben oder Board-Dateien erzeugt.
+Vorlage, `Todos.base` und eine erste Aufgabe sind vorhanden. Als Nächstes werden Bereichs- und Personenansichten sowie die zusätzlichen Aufgabeneigenschaften nach [[Zusammenarbeit mit Git und Obsidian - Anleitung#5. Einmalig Aufgaben und Board vorbereiten]] eingerichtet.
 
 ## Quellen
 
