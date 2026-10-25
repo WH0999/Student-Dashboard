@@ -1,6 +1,11 @@
+filters:
+  and:
+    - file.folder == "tasks"
+    - projekt == "Student Dashboard"
+    - typ == "Aufgabe"
 views:
   - type: kanban
-    name: Sicht
+    name: Alle Aufgaben
     filters:
       and:
         - file.folder == "tasks"
@@ -26,9 +31,6 @@ views:
     name: Kristian
     filters:
       and:
-        - file.folder == "tasks"
-        - projekt == "Student Dashboard"
-        - typ == "Aufgabe"
         - verantwortlich.contains("Kristian")
     groupBy:
       property: status
@@ -43,3 +45,61 @@ views:
       - file.name
       - prioritaet
       - faellig
+  - type: kanban
+    name: Julian
+    filters:
+      and:
+        - verantwortlich.contains("Julian")
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Backlog
+      - Bereit
+      - In Arbeit
+      - Review
+      - Erledigt
+  - type: kanban
+    name: Frontend
+    filters:
+      and:
+        - bereich == "Frontend"
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Backlog
+      - Bereit
+      - In Arbeit
+      - Review
+      - Erledigt
+  - type: kanban
+    name: Backend
+    filters:
+      and:
+        - bereich == "Backend"
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Backlog
+      - Bereit
+      - In Arbeit
+      - Review
+      - Erledigt
+  - type: kanban
+    name: Organisation & Integration
+    filters:
+      and:
+        - or:
+            - bereich == "Organisation"
+            - bereich == "Integration"
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Backlog
+      - Bereit
+      - In Arbeit
+      - Review
+      - Erledigt

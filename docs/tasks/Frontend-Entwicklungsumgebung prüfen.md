@@ -6,7 +6,7 @@ verantwortlich:
   - Kristian
 prioritaet: Mittel
 faellig:
-status: Backlog
+status: Bereit
 erstellt: 2026-10-25
 tags:
   - aufgabe
@@ -15,7 +15,7 @@ branch: frontend
 pull_request:
 ---
 
-# Unbenannt
+# Frontend-Entwicklungsumgebung prüfen
 
 ## Beschreibung
 
