@@ -1,3 +1,5 @@
+use std::sync::Arc;
+
 use axum::{
     Router,
     routing::{get, post},
@@ -6,13 +8,13 @@ use tokio::net::TcpListener;
 
 use crate::{
     http::routes::profile_routes::{create_profile, get_profile},
-    storage::storage::AppState,
+    storage::state::AppState,
 };
 
 pub struct HttpServer;
 
 impl HttpServer {
-    pub async fn initialize(state: AppState) -> std::io::Result<()> {
+    pub async fn initialize(state: Arc<AppState>) -> std::io::Result<()> {
         let app = Router::new()
             .route("/", get(|| async { "Dashboard API by Kristian & Julian" }))
             .route("/profiles/create", post(create_profile))

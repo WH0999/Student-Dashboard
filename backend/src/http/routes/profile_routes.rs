@@ -1,3 +1,5 @@
+use std::sync::Arc;
+
 use axum::{
     Json,
     extract::{Path, Query, State},
@@ -5,7 +7,7 @@ use axum::{
 };
 use serde::Deserialize;
 
-use crate::{profile::profile::Profile, storage::storage::AppState};
+use crate::{profile::profile::Profile, storage::state::AppState};
 
 #[derive(Deserialize)]
 pub struct CreateProfileQuery {
@@ -16,7 +18,7 @@ pub struct CreateProfileQuery {
 }
 
 pub async fn create_profile(
-    State(state): State<AppState>,
+    State(state): State<Arc<AppState>>,
     Query(query): Query<CreateProfileQuery>,
 ) -> Result<(StatusCode, Json<Profile>), StatusCode> {
     let profile = Profile::create(
@@ -36,7 +38,7 @@ pub async fn create_profile(
 }
 
 pub async fn get_profile(
-    State(state): State<AppState>,
+    State(state): State<Arc<AppState>>,
     Path(id): Path<i64>,
 ) -> Result<Json<Profile>, StatusCode> {
     let profile = Profile::load(state.database(), id)

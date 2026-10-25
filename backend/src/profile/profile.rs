@@ -38,7 +38,7 @@ impl Profile {
         sqlx::query_as::<_, Profile>(
             r#"INSERT INTO profiles (id, name, dhbw, course, home_station_id)
                     VALUES (1, ?, ?, ?, ?)
-                    RETURNING id, name, dhbw_location AS dhbw, course, home_station_id"#,
+                    RETURNING id, name, dhbw AS dhbw, course, home_station_id"#,
         )
         .bind(name)
         .bind(dhbw)

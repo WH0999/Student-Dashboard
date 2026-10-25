@@ -1,3 +1,9 @@
 # Rust Build Artifacts
 /target
 **/target
+
+# Database
+.env
+./env
+.dashboard.db-*
+.dashboard.db
