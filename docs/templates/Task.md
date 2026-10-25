@@ -9,6 +9,9 @@ faellig:
 erstellt: "{{date:YYYY-MM-DD}}"
 tags:
   - aufgabe
+bereich: Organisation
+branch: organisation/resources
+pull_request:
 ---
 
 # {{title}}

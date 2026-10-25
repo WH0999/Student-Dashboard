@@ -22,3 +22,24 @@ views:
       - prioritaet
       - faellig
     sort: []
+  - type: kanban
+    name: Kristian
+    filters:
+      and:
+        - file.folder == "tasks"
+        - projekt == "Student Dashboard"
+        - typ == "Aufgabe"
+        - verantwortlich.contains("Kristian")
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - Backlog
+      - Bereit
+      - In Arbeit
+      - Review
+      - Erledigt
+    order:
+      - file.name
+      - prioritaet
+      - faellig
