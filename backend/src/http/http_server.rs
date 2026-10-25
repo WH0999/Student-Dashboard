@@ -1,16 +1,31 @@
-use axum::{Router, routing::get};
+use axum::{
+    Router,
+    routing::{get, post},
+};
 use tokio::net::TcpListener;
 
-async fn root() -> &'static str {
-    "Student Dashboard API by Kristian & Julian"
-}
+use crate::{
+    http::routes::profile_routes::{create_profile, get_profile},
+    storage::storage::AppState,
+};
 
-pub async fn initalize() {
-    let app = Router::new().route("/", get(root));
+pub struct HttpServer;
 
-    let listener = TcpListener::bind("127.0.0.1:8081").await.unwrap();
+impl HttpServer {
+    pub async fn initialize(state: AppState) -> std::io::Result<()> {
+        let app = Router::new()
+            .route("/", get(|| async { "Dashboard API by Kristian & Julian" }))
+            .route("/profiles/create", post(create_profile))
+            .route("/profiles/{id}", get(get_profile))
+            .route("/subjects", get(|| async {}))
+            .route("/schedule", get(|| async {}))
+            .route("/stations", get(|| async {}))
+            .with_state(state);
 
-    println!("HTTP Server listening on port 8081");
+        let listener = TcpListener::bind("127.0.0.1:8081").await?;
 
-    axum::serve(listener, app).await.unwrap();
+        println!("HTTP Server listening on port 8081");
+
+        axum::serve(listener, app).await
+    }
 }
