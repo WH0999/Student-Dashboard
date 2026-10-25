@@ -2,7 +2,7 @@
 projekt: Student Dashboard
 typ: Aufgabe
 phase: "[[04 Entwicklungssetup]]"
-status: Review
+status: Erledigt
 verantwortlich:
   - Julian
 prioritaet: Mittel
