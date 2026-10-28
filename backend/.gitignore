@@ -1,3 +1,7 @@
-# Rust Build Artifacts
-/target
-**/target
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Rust
+target/

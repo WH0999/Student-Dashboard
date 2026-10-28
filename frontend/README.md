@@ -49,10 +49,13 @@ preload scripts, and renderer.
 These checks do not launch the Electron application or verify an
 installed package.
 
-GitHub Actions runs these checks for pull requests targeting `main`
-and pushes to `main`. The required `CI gate` succeeds only when
-`Frontend checks` succeeds.
+GitHub Actions runs frontend and backend checks for pull requests
+targeting `main` and pushes to `main`. The required `CI gate` succeeds
+only when both `Frontend checks` and `Backend checks` succeed.
+
+Backend validation includes formatting, Clippy, automated tests,
+a build, and an HTTP startup smoke test.
 
 Merging also requires one approving review and an up-to-date branch.
-Backend checks, automated application tests, and installer packaging
-are not included in this workflow yet.
+Automated frontend application tests and installer packaging are
+not included in this workflow yet.

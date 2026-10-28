@@ -1,13 +1,14 @@
-use crate::http::http_server;
+//! Starts the local dashboard backend and propagates startup failures.
 
-pub mod http;
-pub mod profile;
+use std::sync::Arc;
+
+use backend::{http::http_server::HttpServer, storage::state::AppState};
 
 #[tokio::main]
-async fn main() {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("[backend] setup backend ...");
 
-    http_server::initalize().await;
-
-    println!("[backend] ready")
+    let app_state = Arc::new(AppState::new().await?);
+    HttpServer::initialize(app_state).await?;
+    Ok(())
 }
