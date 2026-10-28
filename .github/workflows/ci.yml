@@ -49,12 +49,132 @@ jobs:
       - name: Check types and build
         run: npm run build
 
+  backend:
+    name: Backend checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: backend
+
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_TARGET_DIR: ${{ github.workspace }}/backend/target
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pinned Rust toolchain
+        run: |
+          test -f Cargo.toml
+          test -f Cargo.lock
+          test -f rust-toolchain.toml
+          rustup show active-toolchain
+          rustc --version
+          cargo --version
+
+      - name: Cache Rust dependencies and build output
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            backend/target
+          key: rust-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('backend/rust-toolchain.toml') }}-${{ hashFiles('backend/Cargo.lock') }}
+          restore-keys: |
+            rust-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('backend/rust-toolchain.toml') }}-
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+
+      - name: Run backend tests
+        run: cargo test --locked --all-targets --all-features
+
+      - name: Build backend
+        run: cargo build --locked
+
+      - name: Smoke-test HTTP startup
+        timeout-minutes: 2
+        run: |
+          backend_binary="$CARGO_TARGET_DIR/debug/backend"
+          smoke_dir="$(mktemp -d "$RUNNER_TEMP/backend-smoke.XXXXXX")"
+          server_pid=""
+
+          cleanup() {
+            result=$?
+            trap - EXIT
+
+            if [[ -n "$server_pid" ]]; then
+              kill "$server_pid" 2>/dev/null || true
+              wait "$server_pid" 2>/dev/null || true
+            fi
+
+            cat "$smoke_dir/backend.log" || true
+            rm -rf -- "$smoke_dir"
+            exit "$result"
+          }
+
+          trap cleanup EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+
+          (
+            cd "$smoke_dir"
+            exec "$backend_binary"
+          ) >"$smoke_dir/backend.log" 2>&1 &
+          server_pid=$!
+
+          for attempt in {1..40}; do
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              echo "::error::Backend exited before becoming ready."
+              exit 1
+            fi
+
+            if grep -Fq "HTTP Server listening on port 8081" "$smoke_dir/backend.log"; then
+              if status="$(curl --silent --show-error \
+                --connect-timeout 1 --max-time 2 \
+                --output "$smoke_dir/body.txt" \
+                --write-out '%{http_code}' \
+                http://127.0.0.1:8081/)"; then
+
+                if [[ "$status" != "200" ]]; then
+                  echo "::error::Expected HTTP 200, received $status."
+                  exit 1
+                fi
+
+                if [[ "$(cat "$smoke_dir/body.txt")" != "Dashboard API by Kristian & Julian" ]]; then
+                  echo "::error::Unexpected response from GET /."
+                  cat "$smoke_dir/body.txt"
+                  exit 1
+                fi
+
+                echo "HTTP smoke test passed."
+                exit 0
+              fi
+            fi
+
+            sleep 0.5
+          done
+
+          echo "::error::Backend did not become ready within the retry limit."
+          exit 1
+
   ci-gate:
     name: CI gate
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs:
       - frontend
+      - backend
     if: ${{ always() }}
 
     steps:
@@ -62,11 +182,13 @@ jobs:
         shell: bash
         env:
           FRONTEND_RESULT: ${{ needs.frontend.result }}
+          BACKEND_RESULT: ${{ needs.backend.result }}
         run: |
           echo "Frontend checks: $FRONTEND_RESULT"
+          echo "Backend checks: $BACKEND_RESULT"
 
-          if [ "$FRONTEND_RESULT" != "success" ]; then
-            echo "::error::Frontend checks must succeed."
+          if [[ "$FRONTEND_RESULT" != "success" || "$BACKEND_RESULT" != "success" ]]; then
+            echo "::error::All required jobs must succeed."
             exit 1
           fi
 

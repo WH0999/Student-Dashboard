@@ -3,35 +3,48 @@
 Run from `backend/`:
 
 ```sh
-cargo test
-cargo test --test api
-cargo test --test storage
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets --all-features -- -D warnings
+cargo test --locked --all-targets --all-features
+cargo build --locked
 ```
 
-Structure:
+Rustup selects the toolchain defined in `../rust-toolchain.toml`.
 
-- `api.rs`: integration test entry point for the HTTP API.
-- `api/profiles.rs`: requests through the production Axum router, checking status codes, JSON responses, validation and error handling.
-- `storage.rs`: integration test entry point for database operations.
-- `storage/profiles.rs`: generated IDs, persistence, independent updates and parameterized SQL with special characters.
-- `common/mod.rs`: isolated in-memory SQLite database with production migrations for each test.
+## Test structure
 
-API tests cover create/load/update, trimmed values, missing profiles, invalid IDs, blank fields, malformed JSON, missing/unknown/wrongly typed fields, unsupported content types and database failures. Failed writes must leave stored profiles unchanged.
+- `api.rs`: entry point for HTTP API integration tests.
+- `api/profiles.rs`: profile requests, validation, and error handling.
+- `api/subjects.rs`: subject, link, note, and schedule request validation.
+- `storage.rs`: entry point for database integration tests.
+- `storage/profiles.rs`: profile persistence, updates, and SQL parameters.
+- `storage/subjects.rs`: links, notes, profile isolation, and foreign keys.
+- `profile.rs`: campus and course normalization.
+- `schedule.rs`: day and ISO week selection, sorting, and lecture JSON.
+- `common/mod.rs`: isolated in-memory SQLite databases with production migrations.
 
-No test opens a network port or accesses `dashboard.db`. The API suite uses Tower to send requests directly through the same router used by the server.
+API tests send requests directly through the production Axum router
+using Tower. Database tests use isolated in-memory databases rather
+than the application's `dashboard.db`.
 
-The backend modules are exposed through `src/lib.rs` so integration tests can import them. `HttpServer::router` builds the router separately from starting the listener, and `AppState::from_database` accepts the database pool supplied by the caller.
+The Rust test suites do not require a running backend server or
+access to the external Rapla service.
 
-When adding another feature, add its API tests under `api/` and its persistence tests under `storage/`, then register each module in the corresponding entry point.
+## CI HTTP smoke test
 
-## Extended coverage (2026-10-28)
+The CI workflow separately starts the compiled backend binary in a
+temporary working directory. Its SQLite database is created there.
 
-- `api/subjects.rs`: links, notes, course checks, request limits, schedule input errors and regression tests for missing subjects routing / incorrectly wired link updates.
-- `storage/subjects.rs`: link CRUD and profile isolation, note upserts, subject synchronization, foreign keys and cascading profile deletion.
-- `schedule.rs`: day filtering/sorting, ISO week year boundaries and lecture JSON defaults.
+The smoke test waits for startup and requests
+`http://127.0.0.1:8081/`. It requires HTTP 200 and this response:
 
-Two active API regression tests currently fail against the production router. See `../BACKEND_REVIEW.md` for findings and test results. If `target/debug/backend.exe` is locked by a running server, use `cargo test --target-dir target/review`.
+```text
+Dashboard API by Kristian & Julian
+```
 
-## Clean-code refactoring
+Cleanup terminates and waits for the backend process before deleting
+the temporary directory. The server log is printed for diagnosis.
 
-See `../CLEAN_CODE_REVIEW.md` for the current review and renamed Rust APIs. The routing defects described above were fixed before that refactoring; all 26 tests now pass. `profile.rs` tests campus/course normalization, and `schedule.rs` also covers borrowed optional lecture metadata.
+The smoke test verifies startup and the root endpoint. It does not
+replace the API and database integration tests or validate a packaged
+desktop application.
