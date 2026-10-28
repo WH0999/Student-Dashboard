@@ -46,6 +46,9 @@ npm --prefix frontend run build
 The build command includes type checking for the Electron main process,
 preload scripts, and renderer.
 
+These checks do not launch the Electron application or verify an
+installed package.
+
 GitHub Actions runs these checks for pull requests targeting `main`
 and pushes to `main`. The required `CI gate` succeeds only when
 `Frontend checks` succeeds.
