@@ -1,19 +1,18 @@
-import { useState } from "react";
+import { useState, type JSX } from 'react'
 
-export function DashboardPage() {
+export function DashboardPage(): JSX.Element {
+  const [count, setCounter] = useState(0)
 
-    const [count, setCounter] = useState(0);
+  function handleClick(): void {
+    setCounter(count + 1)
+  }
 
-    function handleClick() {
-        setCounter(count + 1);
-    }
+  return (
+    <>
+      <h1>counter</h1>
+      <p>{count}</p>
 
-    return (
-        <>
-            <h1>counter</h1>
-            <p>{count}</p>
-
-            <button onClick={handleClick}>Klick Mich</button>
-        </>
-    );
+      <button onClick={handleClick}>Klick Mich</button>
+    </>
+  )
 }
