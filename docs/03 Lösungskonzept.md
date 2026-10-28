@@ -123,4 +123,8 @@ Die Gestaltung orientiert sich an WCAG 2.2, Stufe AA. Für das Dashboard werden 
 
 ## Deployment-/Auslieferungsstrategie definieren
 
+Das Dashboard wird als lokale Desktop-Anwendung ausgeliefert. Das Electron-Paket soll die Rust-API für dasselbe Zielsystem enthalten und ihren Prozessstart sowie das Beenden verwalten. Persönliche Daten liegen in einer lokalen SQLite-Datenbank im Benutzerverzeichnis.
+
+Der Vorschlag für die erste Auslieferung ist Windows x64. Weitere Zielplattformen, Code Signing und automatische Updates werden gesondert eingeplant. Releases entstehen aus geprüften Main-Commits; Paketprüfung und bewusste Veröffentlichung sind in [[CI-CD - Konzept#7. Paketierung und lokale Laufzeit]] und [[CI-CD - Konzept#8. Releaseablauf]] beschrieben. Diese Paketierung ist noch nicht implementiert.
+
 ## End-of-Life-Planung dokumentieren

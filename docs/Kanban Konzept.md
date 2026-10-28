@@ -2,8 +2,9 @@
 projekt: Student Dashboard
 typ: Konzept
 phase: Entwicklungssetup
-status: Entwurf
-verantwortlich: []
+status: Anpassung notwendig
+verantwortlich:
+  - Kristian
 erstellt: 2026-10-23
 tags:
   - projektverwaltung

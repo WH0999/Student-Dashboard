@@ -37,6 +37,8 @@ tags:
 
 ### Code Reviews / Pull Requests
 
+Für `main` sind eine Zustimmung durch die andere Person, gelöste Reviewdiskussionen und erfolgreiche Pflichtprüfungen vorgesehen. Neue fachliche Commits erfordern eine erneute Prüfung. Konfiguration und Einführung: [[GitHub - Branch Rules und CI-CD Walkthrough]].
+
 ### Logging & Fehlerbehandlung
 
 ### Input-Validierung
@@ -67,6 +69,8 @@ tags:
 
 ### CI-Pipeline laufen lassen
 
+Zunächst Frontendinstallation, Linting, Typecheck und Build; mit Backendintegration zusätzlich Formatprüfung, Clippy, Rust-Tests und Build. `CI gate` wertet alle Pflichtjobs aus. Lokale und automatische Prüfergebnisse sowie verbleibende manuelle Prüfungen im PR festhalten. Details: [[CI-CD - Konzept#5. Qualitätsprüfungen]].
+
 ## E – Dokumentation aktualisieren
 
 ### README & Setup
@@ -90,3 +94,5 @@ tags:
 ### Qualitätsmängel beheben
 
 ### In Main integrieren
+
+Nach erfolgreicher CI und Zustimmung mit Merge Commit integrieren. Dauerhafte Branches `frontend` und `backend/main` weiterverwenden und anschließend aus `origin/main` aktualisieren. Main-CI beobachten; ein Release setzt zusätzlich einen geprüften vollständigen Desktop-Kandidaten voraus.
