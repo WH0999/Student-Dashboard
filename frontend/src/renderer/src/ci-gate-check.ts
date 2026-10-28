@@ -1,0 +1,1 @@
+export const ciGateCheck: number = 'intentional type error'
