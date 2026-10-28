@@ -1,0 +1,25 @@
+# Backend tests
+
+Run from `backend/`:
+
+```sh
+cargo test
+cargo test --test api
+cargo test --test storage
+```
+
+Structure:
+
+- `api.rs`: integration test entry point for the HTTP API.
+- `api/profiles.rs`: requests through the production Axum router, checking status codes, JSON responses, validation and error handling.
+- `storage.rs`: integration test entry point for database operations.
+- `storage/profiles.rs`: generated IDs, persistence, independent updates and parameterized SQL with special characters.
+- `common/mod.rs`: isolated in-memory SQLite database with production migrations for each test.
+
+API tests cover create/load/update, trimmed values, missing profiles, invalid IDs, blank fields, malformed JSON, missing/unknown/wrongly typed fields, unsupported content types and database failures. Failed writes must leave stored profiles unchanged.
+
+No test opens a network port or accesses `dashboard.db`. The API suite uses Tower to send requests directly through the same router used by the server.
+
+The backend modules are exposed through `src/lib.rs` so integration tests can import them. `HttpServer::router` builds the router separately from starting the listener, and `AppState::from_database` accepts the database pool supplied by the caller.
+
+When adding another feature, add its API tests under `api/` and its persistence tests under `storage/`, then register each module in the corresponding entry point.

@@ -1,10 +1,6 @@
 use std::sync::Arc;
 
-use crate::{http::http_server::HttpServer, storage::state::AppState};
-
-pub mod http;
-pub mod profile;
-pub mod storage;
+use backend::{http::http_server::HttpServer, storage::state::AppState};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

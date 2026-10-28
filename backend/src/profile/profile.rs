@@ -28,6 +28,12 @@ impl Profile {
             .await
     }
 
+    pub async fn all(database: &SqlitePool) -> Result<Vec<Self>, sqlx::Error> {
+        sqlx::query_as::<_, Self>("SELECT * FROM profiles")
+            .fetch_all(database)
+            .await
+    }
+
     pub async fn create(
         database: &SqlitePool,
         name: &str,
@@ -36,9 +42,9 @@ impl Profile {
         home_station_id: &str,
     ) -> Result<Profile, sqlx::Error> {
         sqlx::query_as::<_, Profile>(
-            r#"INSERT INTO profiles (id, name, dhbw, course, home_station_id)
-                    VALUES (1, ?, ?, ?, ?)
-                    RETURNING id, name, dhbw AS dhbw, course, home_station_id"#,
+            r#"INSERT INTO profiles (name, dhbw, course, home_station_id)
+                    VALUES (?, ?, ?, ?)
+                    RETURNING id, name, dhbw, course, home_station_id"#,
         )
         .bind(name)
         .bind(dhbw)
@@ -48,6 +54,25 @@ impl Profile {
         .await
     }
 
+    pub async fn update(
+        database: &SqlitePool,
+        id: i64,
+        name: &str,
+        dhbw: &str,
+        course: &str,
+        home_station_id: &str,
+    ) -> Result<Option<Self>, sqlx::Error> {
+        sqlx::query_as::<_, Self>(
+            "UPDATE profiles SET name = ?, dhbw = ?, course = ?, home_station_id = ? WHERE id = ? RETURNING id, name, dhbw, course, home_station_id",
+        )
+        .bind(name)
+        .bind(dhbw)
+        .bind(course)
+        .bind(home_station_id)
+        .bind(id)
+        .fetch_optional(database)
+        .await
+    }
     pub fn name(&self) -> &str {
         &self.name
     }
