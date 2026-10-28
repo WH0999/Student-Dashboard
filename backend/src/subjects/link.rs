@@ -1,6 +1,9 @@
+//! Persistence for profile-specific subject links.
+
 use serde::{Deserialize, Serialize};
 use sqlx::{FromRow, SqlitePool};
 
+/// A saved link owned by one profile and associated with one subject.
 #[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct SubjectLink {
@@ -13,14 +16,21 @@ pub struct SubjectLink {
 }
 
 impl SubjectLink {
+    /// Returns the database-assigned identifier.
     pub fn id(&self) -> i64 {
         self.id
     }
 
+    /// Returns the associated subject identifier.
     pub fn subject_id(&self) -> i64 {
         self.subject_id
     }
 
+    /// Loads a link only when it belongs to the supplied profile.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn load(
         database: &SqlitePool,
         profile_id: i64,
@@ -36,6 +46,11 @@ impl SubjectLink {
         .await
     }
 
+    /// Lists one profile's links for a subject, ordered by identifier.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn all_for_subject(
         database: &SqlitePool,
         profile_id: i64,
@@ -52,6 +67,11 @@ impl SubjectLink {
         .await
     }
 
+    /// Persists a link; callers must validate its URL and subject course membership.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn create(
         database: &SqlitePool,
         profile_id: i64,
@@ -77,6 +97,11 @@ impl SubjectLink {
             .ok_or(sqlx::Error::RowNotFound)
     }
 
+    /// Updates a profile-owned link, returning `None` if no matching row exists.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn update(
         database: &SqlitePool,
         profile_id: i64,
@@ -103,6 +128,11 @@ impl SubjectLink {
         Self::load(database, profile_id, id).await
     }
 
+    /// Deletes a profile-owned link and reports whether a row was removed.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn delete(
         database: &SqlitePool,
         profile_id: i64,

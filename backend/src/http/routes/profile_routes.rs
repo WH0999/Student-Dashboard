@@ -1,3 +1,5 @@
+//! Profile creation, retrieval and replacement endpoints.
+
 use std::sync::Arc;
 
 use axum::{
@@ -10,8 +12,9 @@ use axum::{
 };
 use serde::Deserialize;
 
-use crate::{http::error::ApiError, profile::profile::Profile, storage::state::AppState};
+use crate::{http::error::ApiError, profile::Profile, storage::state::AppState};
 
+/// Complete profile input; unknown JSON fields are rejected.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ProfileInput {
@@ -66,6 +69,11 @@ fn profile_id(path: Result<Path<i64>, PathRejection>) -> Result<i64, ApiError> {
     Ok(id)
 }
 
+/// Validates, trims and persists a new profile, returning HTTP 201.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn create_profile(
     State(state): State<Arc<AppState>>,
     body: Result<Json<ProfileInput>, JsonRejection>,
@@ -82,6 +90,11 @@ pub async fn create_profile(
     Ok((StatusCode::CREATED, Json(profile)))
 }
 
+/// Loads a profile using a positive integer path identifier.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn get_profile(
     State(state): State<Arc<AppState>>,
     path: Result<Path<i64>, PathRejection>,
@@ -93,6 +106,11 @@ pub async fn get_profile(
     Ok(Json(profile))
 }
 
+/// Lists all saved local profiles.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn get_profiles(
     State(state): State<Arc<AppState>>,
 ) -> Result<Json<Vec<Profile>>, ApiError> {
@@ -100,6 +118,11 @@ pub async fn get_profiles(
     Ok(Json(profiles))
 }
 
+/// Replaces all editable fields of an existing profile after validation.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn update_profile(
     State(state): State<Arc<AppState>>,
     path: Result<Path<i64>, PathRejection>,

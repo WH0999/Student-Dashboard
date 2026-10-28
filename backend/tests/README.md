@@ -31,3 +31,7 @@ When adding another feature, add its API tests under `api/` and its persistence 
 - `schedule.rs`: day filtering/sorting, ISO week year boundaries and lecture JSON defaults.
 
 Two active API regression tests currently fail against the production router. See `../BACKEND_REVIEW.md` for findings and test results. If `target/debug/backend.exe` is locked by a running server, use `cargo test --target-dir target/review`.
+
+## Clean-code refactoring
+
+See `../CLEAN_CODE_REVIEW.md` for the current review and renamed Rust APIs. The routing defects described above were fixed before that refactoring; all 26 tests now pass. `profile.rs` tests campus/course normalization, and `schedule.rs` also covers borrowed optional lecture metadata.

@@ -1,3 +1,5 @@
+//! Day and ISO week schedule endpoints.
+
 use std::sync::Arc;
 
 use axum::{
@@ -11,17 +13,24 @@ use serde::Deserialize;
 
 use crate::{
     lectures::{lecture::Lecture, schedule::Schedule},
-    profile::profile::Profile,
+    profile::Profile,
     storage::state::AppState,
 };
 
+/// Calendar date used to select a day or ISO week.
 #[derive(Deserialize)]
 pub struct ScheduleQuery {
+    /// Date in `YYYY-MM-DD` form.
     pub date: NaiveDate,
 }
 
 type ApiResult<T> = Result<Json<T>, StatusCode>;
 
+/// Returns lectures starting on the requested date for the profile course.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn get_day(
     State(state): State<Arc<AppState>>,
     Path(id): Path<i64>,
@@ -34,6 +43,11 @@ pub async fn get_day(
     Ok(Json(lectures))
 }
 
+/// Returns lectures in the requested ISO week for the profile course.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn get_week(
     State(state): State<Arc<AppState>>,
     Path(id): Path<i64>,
@@ -56,7 +70,7 @@ async fn load_schedule(state: &AppState, profile_id: i64) -> Result<Schedule, St
         .ok_or(StatusCode::NOT_FOUND)?;
 
     let course_id = profile
-        .parsed_id()
+        .rapla_course_id()
         .ok_or(StatusCode::UNPROCESSABLE_ENTITY)?;
 
     let lectures = state.rapla().lectures(&course_id).await.map_err(|error| {

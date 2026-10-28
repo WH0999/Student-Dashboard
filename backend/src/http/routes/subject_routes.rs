@@ -1,3 +1,5 @@
+//! Subject synchronization and retrieval endpoints.
+
 use std::sync::Arc;
 
 use axum::{
@@ -6,8 +8,13 @@ use axum::{
     http::StatusCode,
 };
 
-use crate::{profile::profile::Profile, storage::state::AppState, subjects::subject::Subject};
+use crate::{profile::Profile, storage::state::AppState, subjects::subject::Subject};
 
+/// Fetches course lectures, synchronizes subject names and lists saved subjects.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn get_subjects(
     State(state): State<Arc<AppState>>,
     Path(profile_id): Path<i64>,
@@ -21,7 +28,7 @@ pub async fn get_subjects(
         .ok_or(StatusCode::NOT_FOUND)?;
 
     let course_id = profile
-        .parsed_id()
+        .rapla_course_id()
         .ok_or(StatusCode::UNPROCESSABLE_ENTITY)?;
 
     let lectures = state.rapla().lectures(&course_id).await.map_err(|error| {

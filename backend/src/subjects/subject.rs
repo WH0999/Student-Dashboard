@@ -1,3 +1,5 @@
+//! Subject synchronization and course-scoped persistence.
+
 use std::collections::BTreeSet;
 
 use serde::{Deserialize, Serialize};
@@ -5,6 +7,7 @@ use sqlx::{FromRow, SqlitePool};
 
 use crate::lectures::lecture::Lecture;
 
+/// A course subject shared by profiles enrolled in that course.
 #[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
 pub struct Subject {
     id: i64,
@@ -14,6 +17,13 @@ pub struct Subject {
 }
 
 impl Subject {
+    /// Inserts nonblank lecture names atomically without removing existing subjects.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
+    ///
+    /// Existing subjects remain so their notes and links survive upstream schedule changes.
     pub async fn sync(
         database: &SqlitePool,
         course_id: &str,
@@ -44,6 +54,11 @@ impl Subject {
         Ok(())
     }
 
+    /// Loads a subject by identifier, or returns `None` if absent.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn load(database: &SqlitePool, id: i64) -> Result<Option<Self>, sqlx::Error> {
         sqlx::query_as::<_, Self>("SELECT * FROM subjects WHERE id = ?")
             .bind(id)
@@ -51,6 +66,11 @@ impl Subject {
             .await
     }
 
+    /// Lists subjects for exactly one course, ordered by name.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn all_for_course(
         database: &SqlitePool,
         course_id: &str,
@@ -61,6 +81,11 @@ impl Subject {
             .await
     }
 
+    /// Creates a subject; the database rejects blank names and course-local duplicates.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn create(
         database: &SqlitePool,
         course_id: &str,
@@ -78,10 +103,12 @@ impl Subject {
             .ok_or(sqlx::Error::RowNotFound)
     }
 
+    /// Returns the database-assigned identifier.
     pub fn id(&self) -> i64 {
         self.id
     }
 
+    /// Borrows the display name without allocating.
     pub fn name(&self) -> &str {
         &self.name
     }

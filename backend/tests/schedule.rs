@@ -47,3 +47,22 @@ fn lecture_defaults_and_json_contract() {
     assert!(l.course().is_none());
     assert!(serde_json::to_value(l).unwrap().get("startTime").is_some());
 }
+
+#[test]
+fn optional_metadata_is_borrowed_without_changing_json_values() {
+    let lecture: Lecture = serde_json::from_value(json!({
+        "name": "Rust",
+        "startTime": "2026-10-28T09:00:00+01:00",
+        "endTime": "2026-10-28T10:00:00+01:00",
+        "lecturer": "Ada",
+        "type": "Seminar",
+        "course": "MA-TINF26"
+    }))
+    .unwrap();
+    assert_eq!(lecture.lecturer(), Some("Ada"));
+    assert_eq!(lecture.lecture_type(), Some("Seminar"));
+    assert_eq!(lecture.course(), Some("MA-TINF26"));
+    let serialized = serde_json::to_value(lecture).unwrap();
+    assert_eq!(serialized["type"], "Seminar");
+    assert_eq!(serialized["course"], "MA-TINF26");
+}

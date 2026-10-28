@@ -1,7 +1,10 @@
+//! Shared database pool and upstream HTTP client.
+
 use sqlx::SqlitePool;
 
-use crate::{lectures::rapla::rapla::RaplaClient, storage::storage};
+use crate::{lectures::rapla::RaplaClient, storage::database};
 
+/// Cloneable handles to the database pool and Rapla client.
 #[derive(Clone)]
 pub struct AppState {
     database: SqlitePool,
@@ -9,6 +12,7 @@ pub struct AppState {
 }
 
 impl AppState {
+    /// Builds shared state around a caller-supplied, migrated database pool.
     pub fn from_database(database: SqlitePool) -> Self {
         Self {
             database,
@@ -16,18 +20,24 @@ impl AppState {
         }
     }
 
+    /// Borrows the shared SQLite connection pool.
     pub fn database(&self) -> &SqlitePool {
         &self.database
     }
 
+    /// Borrows the reusable upstream client.
     pub fn rapla(&self) -> &RaplaClient {
         &self.rapla
     }
 
+    /// Opens and migrates the local database, then constructs shared application state.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation or migration fails.
     pub async fn new() -> Result<Self, Box<dyn std::error::Error>> {
-        let database = storage::connect().await?;
-        let rapla = RaplaClient::new();
-        let app_state = Self { database, rapla };
+        let database = database::connect().await?;
+        let app_state = Self::from_database(database);
 
         println!("[backend] backend initialized successfully.");
         Ok(app_state)

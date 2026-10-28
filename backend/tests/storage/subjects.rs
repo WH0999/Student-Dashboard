@@ -1,6 +1,6 @@
 use backend::{
     lectures::lecture::Lecture,
-    profile::profile::Profile,
+    profile::Profile,
     subjects::{link::SubjectLink, note::Note, subject::Subject},
 };
 use serde_json::{json, to_value};

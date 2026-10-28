@@ -1,3 +1,5 @@
+//! Profile-scoped subject link endpoints.
+
 use std::sync::Arc;
 
 use axum::{
@@ -7,50 +9,21 @@ use axum::{
 };
 
 use serde::Deserialize;
-use sqlx::SqlitePool;
 
-use crate::{profile::profile::Profile, storage::state::AppState, subjects::link::SubjectLink};
+use crate::{
+    http::validator::validate_subject, storage::state::AppState, subjects::link::SubjectLink,
+};
 
+/// Editable link fields accepted as JSON.
 #[derive(Debug, Deserialize)]
 pub struct LinkRequest {
+    /// Display title; handlers trim surrounding whitespace.
     pub title: String,
+    /// Link target accepted by the link validation rules.
     pub url: String,
 }
 
 type ApiResult<T> = Result<T, StatusCode>;
-
-async fn validate_subject(
-    database: &SqlitePool,
-    profile_id: i64,
-    subject_id: i64,
-) -> ApiResult<()> {
-    let profile = Profile::load(database, profile_id)
-        .await
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
-        .ok_or(StatusCode::NOT_FOUND)?;
-
-    let course_id = profile
-        .parsed_id()
-        .ok_or(StatusCode::UNPROCESSABLE_ENTITY)?;
-
-    let exists: bool = sqlx::query_scalar(
-        "SELECT EXISTS(
-            SELECT 1 FROM subjects
-            WHERE id = ? AND course_id = ?
-        )",
-    )
-    .bind(subject_id)
-    .bind(course_id)
-    .fetch_one(database)
-    .await
-    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-
-    if !exists {
-        return Err(StatusCode::NOT_FOUND);
-    }
-
-    Ok(())
-}
 
 fn validate_link(input: &LinkRequest) -> ApiResult<()> {
     let title = input.title.trim();
@@ -71,6 +44,11 @@ fn validate_link(input: &LinkRequest) -> ApiResult<()> {
     Ok(())
 }
 
+/// Lists links for a subject after checking its course membership.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn get_links(
     State(state): State<Arc<AppState>>,
     Path((profile_id, subject_id)): Path<(i64, i64)>,
@@ -84,6 +62,11 @@ pub async fn get_links(
     Ok(Json(links))
 }
 
+/// Validates and creates a trimmed link owned by the selected profile.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn create_link(
     State(state): State<Arc<AppState>>,
     Path((profile_id, subject_id)): Path<(i64, i64)>,
@@ -106,6 +89,11 @@ pub async fn create_link(
     Ok((StatusCode::CREATED, Json(link)))
 }
 
+/// Replaces a profile-owned link after checking its subject course.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn update_link(
     State(state): State<Arc<AppState>>,
     Path((profile_id, link_id)): Path<(i64, i64)>,
@@ -118,28 +106,7 @@ pub async fn update_link(
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
         .ok_or(StatusCode::NOT_FOUND)?;
 
-    let course_id = Profile::load(state.database(), profile_id)
-        .await
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
-        .ok_or(StatusCode::NOT_FOUND)?
-        .parsed_id()
-        .ok_or(StatusCode::UNPROCESSABLE_ENTITY)?;
-
-    let belongs_to_course: bool = sqlx::query_scalar(
-        "SELECT EXISTS(
-            SELECT 1 FROM subjects
-            WHERE id = ? AND course_id = ?
-        )",
-    )
-    .bind(existing.subject_id())
-    .bind(course_id)
-    .fetch_one(state.database())
-    .await
-    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-
-    if !belongs_to_course {
-        return Err(StatusCode::NOT_FOUND);
-    }
+    validate_subject(state.database(), profile_id, existing.subject_id()).await?;
 
     let updated = SubjectLink::update(
         state.database(),
@@ -155,6 +122,11 @@ pub async fn update_link(
     Ok(Json(updated))
 }
 
+/// Deletes a profile-owned link after checking its subject course.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn delete_link(
     State(state): State<Arc<AppState>>,
     Path((profile_id, link_id)): Path<(i64, i64)>,

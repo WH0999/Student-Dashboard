@@ -1,3 +1,5 @@
+//! Router construction and local HTTP serving.
+
 use std::sync::Arc;
 
 use axum::{
@@ -17,15 +19,17 @@ use crate::{
     storage::state::AppState,
 };
 
+/// Builds the dashboard router and serves it on the loopback interface.
 pub struct HttpServer;
 
 impl HttpServer {
+    /// Builds all API routes without opening a network listener.
     pub fn router(state: Arc<AppState>) -> Router {
         Router::new()
             .route("/", get(|| async { "Dashboard API by Kristian & Julian" }))
             .route("/profiles", post(create_profile).get(get_profiles))
             .route("/profiles/{id}", get(get_profile).put(update_profile))
-            .route("/profiles/{id}/schedule/day", get(get(get_day)))
+            .route("/profiles/{id}/schedule/day", get(get_day))
             .route("/profiles/{id}/schedule/week", get(get_week))
             .route("/profiles/{id}/subjects", get(get_subjects))
             .route(
@@ -43,6 +47,11 @@ impl HttpServer {
             .with_state(state)
     }
 
+    /// Serves the API on `127.0.0.1:8081` until serving stops.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn initialize(state: Arc<AppState>) -> std::io::Result<()> {
         let app = Self::router(state);
 

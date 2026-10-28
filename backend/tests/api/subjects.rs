@@ -4,7 +4,7 @@ use axum::{
     http::{Request, StatusCode},
 };
 use backend::{
-    http::http_server::HttpServer, profile::profile::Profile, storage::state::AppState,
+    http::http_server::HttpServer, profile::Profile, storage::state::AppState,
     subjects::subject::Subject,
 };
 use serde_json::{Value, json};

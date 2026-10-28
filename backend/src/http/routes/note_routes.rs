@@ -1,3 +1,5 @@
+//! Profile-scoped Markdown note endpoints.
+
 use std::sync::Arc;
 
 use axum::{
@@ -10,14 +12,21 @@ use serde::Deserialize;
 
 use crate::{http::validator::validate_subject, storage::state::AppState, subjects::note::Note};
 
+/// Markdown content accepted when replacing a subject note.
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct NoteRequest {
+    /// Markdown text; serialized as `contentMd`.
     pub content_md: String,
 }
 
 type ApiResult<T> = Result<T, StatusCode>;
 
+/// Loads the selected profile note after checking subject course membership.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn get_note(
     State(state): State<Arc<AppState>>,
     Path((profile_id, subject_id)): Path<(i64, i64)>,
@@ -35,6 +44,11 @@ pub async fn get_note(
     Ok(Json(note))
 }
 
+/// Creates or replaces a Markdown note, limiting its content to 1,000,000 bytes.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn save_note(
     State(state): State<Arc<AppState>>,
     Path((profile_id, subject_id)): Path<(i64, i64)>,
@@ -56,6 +70,11 @@ pub async fn save_note(
     Ok(Json(note))
 }
 
+/// Deletes the selected profile note after checking subject course membership.
+///
+/// # Errors
+///
+/// Returns an HTTP error for rejected input, unavailable data or dependency failures.
 pub async fn delete_note(
     State(state): State<Arc<AppState>>,
     Path((profile_id, subject_id)): Path<(i64, i64)>,

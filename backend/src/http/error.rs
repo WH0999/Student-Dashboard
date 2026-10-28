@@ -1,3 +1,5 @@
+//! Structured error responses without database details.
+
 use axum::{
     Json,
     http::StatusCode,
@@ -5,6 +7,7 @@ use axum::{
 };
 use serde::Serialize;
 
+/// An HTTP error with a stable code and a client-facing message.
 pub struct ApiError {
     status: StatusCode,
     code: &'static str,
@@ -23,6 +26,7 @@ struct ErrorDetail {
 }
 
 impl ApiError {
+    /// Constructs an error from its HTTP status, stable code and display message.
     pub fn new(status: StatusCode, code: &'static str, message: impl Into<String>) -> Self {
         Self {
             status,
@@ -31,6 +35,7 @@ impl ApiError {
         }
     }
 
+    /// Creates the structured response for a missing profile.
     pub fn not_found() -> Self {
         Self::new(
             StatusCode::NOT_FOUND,

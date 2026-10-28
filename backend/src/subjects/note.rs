@@ -1,6 +1,9 @@
+//! Persistence for one Markdown note per profile and subject.
+
 use serde::{Deserialize, Serialize};
 use sqlx::{FromRow, SqlitePool};
 
+/// A profile-specific Markdown note with database timestamps.
 #[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct Note {
@@ -13,6 +16,11 @@ pub struct Note {
 }
 
 impl Note {
+    /// Loads a profile-specific subject note, or returns `None` if absent.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn load(
         database: &SqlitePool,
         profile_id: i64,
@@ -28,6 +36,11 @@ impl Note {
         .await
     }
 
+    /// Upserts a profile-specific note while preserving its identifier and creation time.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn save(
         database: &SqlitePool,
         profile_id: i64,
@@ -53,6 +66,11 @@ impl Note {
             .ok_or(sqlx::Error::RowNotFound)
     }
 
+    /// Deletes a profile-specific note and reports whether a row was removed.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn delete(
         database: &SqlitePool,
         profile_id: i64,

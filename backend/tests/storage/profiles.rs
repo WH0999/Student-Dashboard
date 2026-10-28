@@ -1,4 +1,4 @@
-use backend::profile::profile::Profile;
+use backend::profile::Profile;
 
 #[tokio::test]
 async fn creates_distinct_ids_and_round_trips_special_characters() {

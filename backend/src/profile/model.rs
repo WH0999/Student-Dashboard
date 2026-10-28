@@ -1,6 +1,9 @@
+//! Profile persistence and Rapla course identifier normalization.
+
 use serde::{Deserialize, Serialize};
 use sqlx::{SqlitePool, prelude::FromRow};
 
+/// A persisted local profile with campus, course and home station.
 #[derive(Serialize, Deserialize, FromRow)]
 pub struct Profile {
     id: i64,
@@ -11,9 +14,10 @@ pub struct Profile {
 }
 
 impl Profile {
+    /// Constructs an in-memory profile without validation or database writes.
     pub fn new(id: i64, name: &str, dhbw: &str, course: &str, home_station_id: &str) -> Self {
         Self {
-            id: id,
+            id,
             name: name.to_string(),
             dhbw: dhbw.to_string(),
             course: course.to_string(),
@@ -21,6 +25,11 @@ impl Profile {
         }
     }
 
+    /// Loads a profile, returning `None` when the identifier does not exist.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn load(database: &SqlitePool, id: i64) -> Result<Option<Self>, sqlx::Error> {
         sqlx::query_as::<_, Self>("SELECT * FROM profiles WHERE id = ?")
             .bind(id)
@@ -28,12 +37,22 @@ impl Profile {
             .await
     }
 
+    /// Lists persisted profiles; no ordering is guaranteed.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn all(database: &SqlitePool) -> Result<Vec<Self>, sqlx::Error> {
         sqlx::query_as::<_, Self>("SELECT * FROM profiles")
             .fetch_all(database)
             .await
     }
 
+    /// Inserts supplied profile fields and returns the database-assigned identifier.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn create(
         database: &SqlitePool,
         name: &str,
@@ -54,6 +73,11 @@ impl Profile {
         .await
     }
 
+    /// Replaces profile fields, returning `None` when the identifier does not exist.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a database operation fails.
     pub async fn update(
         database: &SqlitePool,
         id: i64,
@@ -63,7 +87,10 @@ impl Profile {
         home_station_id: &str,
     ) -> Result<Option<Self>, sqlx::Error> {
         sqlx::query_as::<_, Self>(
-            "UPDATE profiles SET name = ?, dhbw = ?, course = ?, home_station_id = ? WHERE id = ? RETURNING id, name, dhbw, course, home_station_id",
+            "UPDATE profiles
+             SET name = ?, dhbw = ?, course = ?, home_station_id = ?
+             WHERE id = ?
+             RETURNING id, name, dhbw, course, home_station_id",
         )
         .bind(name)
         .bind(dhbw)
@@ -74,7 +101,8 @@ impl Profile {
         .await
     }
 
-    pub fn parsed_id(&self) -> Option<String> {
+    /// Builds the Rapla course identifier, or returns `None` for an unknown campus.
+    pub fn rapla_course_id(&self) -> Option<String> {
         let code = match self.dhbw().trim().to_lowercase().as_str() {
             "stuttgart" => "STG",
             "ravensburg" => "RV",
@@ -95,19 +123,23 @@ impl Profile {
         Some(format!("{}-{}", code, self.course.trim().to_uppercase()))
     }
 
+    /// Borrows the display name without allocating.
     pub fn name(&self) -> &str {
         &self.name
     }
 
+    /// Borrows the configured course name.
     pub fn course(&self) -> &str {
         &self.course
     }
 
+    /// Borrows the configured campus name.
     pub fn dhbw(&self) -> &str {
         &self.dhbw
     }
 
-    pub fn hone_station_id(&self) -> &str {
+    /// Borrows the home station identifier.
+    pub fn home_station_id(&self) -> &str {
         &self.home_station_id
     }
 }
