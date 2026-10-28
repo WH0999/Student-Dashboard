@@ -9,6 +9,13 @@ pub struct AppState {
 }
 
 impl AppState {
+    pub fn from_database(database: SqlitePool) -> Self {
+        Self {
+            database,
+            rapla: RaplaClient::new(),
+        }
+    }
+
     pub fn database(&self) -> &SqlitePool {
         &self.database
     }
