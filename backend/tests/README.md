@@ -23,3 +23,11 @@ No test opens a network port or accesses `dashboard.db`. The API suite uses Towe
 The backend modules are exposed through `src/lib.rs` so integration tests can import them. `HttpServer::router` builds the router separately from starting the listener, and `AppState::from_database` accepts the database pool supplied by the caller.
 
 When adding another feature, add its API tests under `api/` and its persistence tests under `storage/`, then register each module in the corresponding entry point.
+
+## Extended coverage (2026-10-28)
+
+- `api/subjects.rs`: links, notes, course checks, request limits, schedule input errors and regression tests for missing subjects routing / incorrectly wired link updates.
+- `storage/subjects.rs`: link CRUD and profile isolation, note upserts, subject synchronization, foreign keys and cascading profile deletion.
+- `schedule.rs`: day filtering/sorting, ISO week year boundaries and lecture JSON defaults.
+
+Two active API regression tests currently fail against the production router. See `../BACKEND_REVIEW.md` for findings and test results. If `target/debug/backend.exe` is locked by a running server, use `cargo test --target-dir target/review`.
