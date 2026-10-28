@@ -73,6 +73,28 @@ impl Profile {
         .fetch_optional(database)
         .await
     }
+
+    pub fn parsed_id(&self) -> Option<String> {
+        let code = match self.dhbw().trim().to_lowercase().as_str() {
+            "stuttgart" => "STG",
+            "ravensburg" => "RV",
+            "mosbach" => "MOS",
+            "mannheim" => "MA",
+            "karlsruhe" => "KA",
+            "friedrichshafen" => "FN",
+            "bad mergentheim" | "mergentheim" => "MGH",
+            "villingen-schwenningen" => "VS",
+            "heilbronn" => "HN",
+            "heidenheim" => "HDH",
+            "cas" | "center for advanced studies" => "CAS",
+            "horb" => "HORB",
+            "lörrach" | "loerrach" => "LÖR",
+            _ => return None,
+        };
+
+        Some(format!("{}-{}", code, self.course.trim().to_uppercase()))
+    }
+
     pub fn name(&self) -> &str {
         &self.name
     }
