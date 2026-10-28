@@ -18,7 +18,7 @@ Die Arbeitsregeln stehen in [[Zusammenarbeit mit Git und Obsidian - Konzept]]. D
 
 **Lesereihenfolge:** Abschnitte 1–5 einmalig einrichten; Abschnitte 6–7 für die tägliche Arbeit verwenden; Abschnitt 9 bei Problemen aufschlagen. Abschnitt 10 dient zur gemeinsamen Abnahme der Einrichtung.
 
-**Einrichtungsstand:** Diese Anleitung wurde abgelegt; die darin beschriebenen Änderungen an Branches, Worktrees, Git-Konfiguration, Aufgaben und Board wurden noch nicht ausgeführt. Geprüfter GitHub-Stand: 24.10.2026. `backend` existiert bereits, `frontend` noch nicht.
+**Aktualisierung am 25.10.2026:** `backend/main` ist der bestätigte dauerhafte Backendbranch; `frontend` existiert bereits. Bei Kristian sind Organisations- und Frontendworktree vorhanden, Vorlage und Board wurden erweitert. Julians bestehende Branches `backend/http` und `backend/profiles` vor der Integration gezielt prüfen. Nur noch fehlende Einrichtungsschritte ausführen. GitHub-Schutz und CI werden nach [[GitHub - Branch Rules und CI-CD Walkthrough]] eingeführt; das Zielkonzept steht in [[CI-CD - Konzept]]. Die Dokumentation aktiviert diese Einstellungen nicht.
 
 ## 1. Voraussetzungen und Ausgangsordner
 
@@ -60,7 +60,7 @@ git fetch origin
 git branch -a
 ```
 
-Nach erfolgreichem Fetch muss `remotes/origin/backend` sichtbar sein. Fehlt diese Referenz, erst Repository-URL, Berechtigung und Fetchfehler prüfen. Den Backendbranch nicht ersatzweise von `main` neu erstellen.
+Nach erfolgreichem Fetch muss `remotes/origin/backend/main` sichtbar sein. Fehlt diese Referenz, erst Repository-URL, Berechtigung und Fetchfehler prüfen. Den Backendbranch nicht ersatzweise von `main` neu erstellen.
 
 ## 2. Codeworktree anlegen
 
@@ -72,20 +72,20 @@ Im Organisationsordner ausführen:
 
 ```powershell
 Set-Location $orgPath
-git branch --list backend
+git branch --list backend/main
 ```
 
 Ist die Ausgabe leer, den auf GitHub vorhandenen Backendbranch lokal übernehmen:
 
 ```powershell
-git worktree add --track -b backend $backendPath origin/backend
+git worktree add --track -b backend/main $backendPath origin/backend/main
 ```
 
-Ist der lokale Branch `backend` bereits vorhanden und keinem anderen Worktree zugeordnet, stattdessen:
+Ist der lokale Branch `backend/main` bereits vorhanden und keinem anderen Worktree zugeordnet, stattdessen:
 
 ```powershell
-git worktree add $backendPath backend
-git -C $backendPath branch --set-upstream-to=origin/backend backend
+git worktree add $backendPath backend/main
+git -C $backendPath branch --set-upstream-to=origin/backend/main backend/main
 ```
 
 Nach erfolgreicher Erstellung prüfen und aktualisieren:
@@ -96,7 +96,7 @@ git -C $backendPath pull --ff-only
 git worktree list
 ```
 
-Erwartet: eigener Ordner auf `backend`, Tracking zu `origin/backend`, Rust-Dateien unter `backend/`. Wenn der lokale Branch abweichende Commits enthält und der Pull stoppt, Abschnitt 9 verwenden.
+Erwartet: eigener Ordner auf `backend/main`, Tracking zu `origin/backend/main`, Rust-Dateien unter `backend/`. Wenn der lokale Branch abweichende Commits enthält und der Pull stoppt, Abschnitt 9 verwenden.
 
 ### 2.2 Frontendbranch einmalig erstellen oder vorhandenen übernehmen
 
@@ -343,7 +343,7 @@ cargo check --manifest-path backend/Cargo.toml
 cargo test --manifest-path backend/Cargo.toml
 ```
 
-Der derzeitige Backendcode enthält nur Hello World und noch keine fachlichen Tests. Ein erfolgreicher Testlauf ohne Testfälle ersetzt keine Prüfung einer neu implementierten Funktion.
+Der frühere Hello-World-Stand wurde inzwischen auf Backend-Arbeitsbranches um Profilstruktur und einen lokalen HTTP-Server erweitert. Maßgeblich ist der tatsächlich übernommene Stand auf `backend/main`; historische Umsetzung und offene Prüfungen stehen in den Backendaufgaben. Ein erfolgreicher Testlauf ohne Testfälle ersetzt keine Prüfung einer neu implementierten Funktion. Mit Einführung der Backend-CI gelten zusätzlich die festgelegte Toolchain, Lockfileprüfung und Clippy nach [[CI-CD - Konzept#5. Qualitätsprüfungen]]; lokal dann dieselben Prüfungen wie in CI ausführen.
 
 Für Frontendänderungen beim ersten Einrichten im Frontendworktree:
 
@@ -371,13 +371,13 @@ Codefortschritt committen und pushen; Aufgabenstatus, Blockaden und den nächste
 ## 7. Pull Request und Review
 
 1. Vor dem PR bei sauberem Arbeitsstand eigenen Remote-Branch aktualisieren, `origin/main` mergen und die relevanten Prüfungen durchführen. Danach den eigenen Branch pushen.
-2. Auf GitHub einen Pull Request öffnen. Für Backend: [main ← backend](https://github.com/WH0999/Student-Dashboard/compare/main...backend). Für Frontend nach dessen Veröffentlichung: [main ← frontend](https://github.com/WH0999/Student-Dashboard/compare/main...frontend).
-3. **base = main**, **compare = backend bzw. frontend** prüfen. Diff auf Fremdänderungen, Builddateien und Aufgaben-/Vaultkopien prüfen.
+2. Auf GitHub einen Pull Request öffnen. Für Backend: [main ← backend/main](https://github.com/WH0999/Student-Dashboard/compare/main...backend/main). Für Frontend nach dessen Veröffentlichung: [main ← frontend](https://github.com/WH0999/Student-Dashboard/compare/main...frontend).
+3. **base = main**, **compare = backend/main bzw. frontend** prüfen. Diff auf Fremdänderungen, Builddateien und Aufgaben-/Vaultkopien prüfen.
 4. In der PR-Beschreibung Ziel, resultierendes Verhalten, durchgeführte Prüfungen und Einschränkungen nennen. Die Aufgabennotiz auf GitHub über `organisation/resources → docs → tasks` öffnen und ihre URL im PR hinterlegen. So verweist der PR auf die zentrale Aufgabe.
 5. Die andere Person als Reviewer auswählen. PR-URL in der Aufgabeneigenschaft `pull_request` eintragen, Aufgabe auf `Review` setzen, diese Änderungen im Organisationsworktree committen und pushen.
 6. Solange der PR offen ist, nur dazugehörige Korrekturen auf diesem Entwicklungsbranch committen. Der PR nimmt weitere Branchcommits automatisch auf.
 7. Reviewer prüft Abnahmekriterien und Code. Prüfergebnisse im PR dokumentieren; nach Änderungen betroffene Prüfungen wiederholen und den neuesten Stand erneut prüfen.
-8. Nach Zustimmung mit **Create a merge commit** mergen. **backend und frontend nicht löschen.** Für diese dauerhaften Branches keinen Squash- oder Rebase-Merge auswählen.
+8. Nach Zustimmung mit **Create a merge commit** mergen. **backend/main und frontend nicht löschen.** Für diese dauerhaften Branches keinen Squash- oder Rebase-Merge auswählen.
 9. Im Vault Reviewnachweis und Merge vermerken, Aufgabe auf `Erledigt` setzen und committen/pushen. Bei einer Integrationsaufgabe müssen beide Komponenten und der gemeinsame Abnahmetest fertig sein.
 10. Vor der nächsten Codeaufgabe den eigenen Entwicklungsbranch erneut mit `origin/main` abgleichen; die andere Person übernimmt den neuen Main-Stand ebenfalls vor ihrer nächsten abhängigen Tätigkeit.
 
@@ -389,7 +389,7 @@ Für eine Stundenplananzeige werden drei verknüpfte Aufgaben angelegt:
 
 | Aufgabe | Bereich / Branch | Erledigt, wenn |
 | --- | --- | --- |
-| BE-001 Stundenplan-Endpunkt | Backend / `backend` | Vereinbarte Antwort und Fehlerfälle implementiert, angemessen getestet, reviewed und nach `main` gemergt |
+| BE-001 Stundenplan-Endpunkt | Backend / `backend/main` | Vereinbarte Antwort und Fehlerfälle implementiert, angemessen getestet, reviewed und nach `main` gemergt |
 | FE-001 Stundenplan-Kachel | Frontend / `frontend` | Darstellung, Lade-/Fehlerzustände umgesetzt, mit vereinbartem API-Format geprüft und nach `main` gemergt |
 | INT-001 Stundenplan integrieren | Integration / ausgewählter Codebranch | Frontend mit echter lokaler API geprüft, einschließlich freiem Tag und API-Fehler; nötige Korrekturen reviewed und gemergt |
 
@@ -421,10 +421,10 @@ Auf `organisation/resources`, wenn die abweichenden eigenen Commits noch nicht v
 git pull --rebase
 ```
 
-Auf `backend` bei abweichenden lokalen und Remote-Commits:
+Auf `backend/main` bei abweichenden lokalen und Remote-Commits:
 
 ```powershell
-git merge --no-edit origin/backend
+git merge --no-edit origin/backend/main
 ```
 
 Für Frontend entsprechend:
@@ -472,6 +472,8 @@ Im Organisationsordner den gemeinsamen Stand holen. Prüfen: Datei direkt unter 
 
 ## 11. Prüfung dieser Anleitung
 
-Bei der Erstellung wurden Dokumentstruktur und interne Links geprüft. Die zentralen Git-Befehle wurden mit temporären lokalen Testrepositories und einem lokalen Bare-Repository als Remote erfolgreich durchgespielt: vorhandenen Backendbranch übernehmen, Frontend mit korrektem Upstream erstellen, Code über Main-Merges weitergeben, parallele Vaultcommits mit Rebase synchronisieren und eine geänderte Layoutdatei mit `git rm --cached` lokal erhalten.
+Bei der ursprünglichen Erstellung am 24.10.2026 wurden Dokumentstruktur und interne Links geprüft. Die zentralen Git-Befehle wurden mit temporären lokalen Testrepositories und einem lokalen Bare-Repository als Remote erfolgreich durchgespielt: vorhandenen Backendbranch übernehmen, Frontend mit korrektem Upstream erstellen, Code über Main-Merges weitergeben, parallele Vaultcommits mit Rebase synchronisieren und eine geänderte Layoutdatei mit `git rm --cached` lokal erhalten.
 
 Dieser Test hat die tatsächlichen Projektbranches und Worktrees nicht verändert. Die Obsidian-Oberfläche und die erst noch einzurichtenden Boardansichten wurden nicht praktisch geprüft. Die dokumentierten Codeprüfungen sind auszuführende Schritte; für die Erstellung dieser Anleitung wurden keine Cargo-, npm- oder Anwendungstests durchgeführt.
+
+Die Aktualisierung am 25.10.2026 passt den dauerhaften Backendbranchnamen und die Verweise auf GitHub-Regeln/CI an. Die historischen Git-Tests wurden dabei nicht erneut ausgeführt; die neue CI und die Schutzregeln benötigen ihre eigene praktische Abnahme.

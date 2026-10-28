@@ -40,13 +40,19 @@ Weitere Feststellungen:
 
 Diese Bestandsaufnahme beschreibt den Zeitpunkt der Prüfung. Spätere Änderungen werden mit `git fetch origin` und einem Blick auf GitHub geprüft.
 
+## Aktualisierung am 25.10.2026
+
+Die Bestandsaufnahme oben bleibt als historischer Prüfstand erhalten. Inzwischen existieren `backend/main`, `backend/http`, `backend/profiles`, `frontend`, `main` und `organisation/resources`. Kristian hat `backend/main` als dauerhaften Backendbranch und GitHub Pro bestätigt. Die laufenden Arbeitsregeln unten verwenden deshalb `backend/main`; ein zusätzlicher Branch `backend` wird nicht angelegt.
+
+Die aktuelle GitHub-Prüfung meldet alle sechs Branches als ungeschützt und eine leere Ruleset-Liste. Branch Rules, Pflichtchecks und Desktop-Auslieferung werden in [[CI-CD - Konzept]] und [[GitHub - Branch Rules und CI-CD Walkthrough]] konkretisiert. Diese Ergänzung dokumentiert die geplante Einführung, keine bereits aktivierten Regeln. Aufgaben und Board wurden inzwischen ergänzt; aktuelle Implementierungsstände stehen in den jeweiligen Aufgaben.
+
 ## 2. Grundentscheidung: ein Repository, getrennte Arbeitsordner
 
 Jede Person hält den Organisationsbranch und ihren Entwicklungsbranch gleichzeitig in getrennten Git Worktrees geöffnet. Ein Worktree ist ein zusätzlicher Arbeitsordner desselben lokalen Repositorys mit eigenem ausgecheckten Branch.
 
 ```text
 Student-Dashboard/             organisation/resources → Obsidian: docs/
-Student-Dashboard-Backend/     backend                → VS Code
+Student-Dashboard-Backend/     backend/main           → VS Code
 Student-Dashboard-Frontend/    frontend               → VS Code
 ```
 
@@ -62,14 +68,14 @@ Der Branchname begrenzt die sichtbaren Dateien nicht: Auch der Backendworktree e
 | --- | --- | --- |
 | Aufgaben, Status, Verantwortliche, Prioritäten, Board | `organisation/resources` | Ausschließlich im Vault des Organisationsworktrees |
 | Phasennotizen, Architekturentscheidungen, vereinbarte API-Schnittstelle, Projektressourcen | `organisation/resources` | Im selben Vault; fachliche Änderungen gemeinsam abstimmen |
-| Rust-Code, Cargo-Dateien, Backendtests | `backend` | Im Backendworktree |
+| Rust-Code, Cargo-Dateien, Backendtests | `backend/main` | Im Backendworktree |
 | React-/Electron-Code, Frontendtests, Frontendkonfiguration | `frontend` | Im Frontendworktree |
 | Gemeinsame Root-Dateien wie `README.md` und `.gitignore` | Über den zur Aufgabe passenden Codebranch nach `main` | Aufgabe weist genau eine verantwortliche Person aus |
 | Integrierter Produktstand | `main` | Änderungen über geprüfte Pull Requests |
 
 Der historisch vorhandene Code auf `organisation/resources` dient nicht als Entwicklungsgrundlage. Auch die Root-README auf diesem Branch ist keine zweite gepflegte Produktdokumentation. Code und Root-README werden dort nicht parallel weiterentwickelt.
 
-Wir mergen `organisation/resources` weder in `backend`, `frontend` noch in `main`. Ebenso wird `main` nicht routinemäßig in den Organisationsbranch gemergt. So bleibt der Vault unabhängig vom Produktcode. Eine spätere Abgabekopie der Dokumentation wird bei Bedarf gezielt aus dem Vault erstellt und als eigene Aufgabe behandelt.
+Wir mergen `organisation/resources` weder in `backend/main`, `frontend` noch in `main`. Ebenso wird `main` nicht routinemäßig in den Organisationsbranch gemergt. So bleibt der Vault unabhängig vom Produktcode. Eine spätere Abgabekopie der Dokumentation wird bei Bedarf gezielt aus dem Vault erstellt und als eigene Aufgabe behandelt.
 
 ## 4. Aufgabenmodell und persönliche Ansichten
 
@@ -85,7 +91,7 @@ Für neue Aufgaben gilt:
 | `status` | Genau einer der fünf unten definierten Zustände |
 | `verantwortlich` | Liste; ab `Bereit` genau eine Person: `Kristian` oder `Julian` |
 | `bereich` | `Backend`, `Frontend`, `Organisation` oder `Integration` |
-| `branch` | `backend`, `frontend` oder `organisation/resources`; bezeichnet den Implementierungsbranch, nicht den Speicherort der Aufgabe |
+| `branch` | `backend/main`, `frontend` oder `organisation/resources`; bezeichnet den Implementierungsbranch, nicht den Speicherort der Aufgabe |
 | `prioritaet` | `Hoch`, `Mittel` oder `Niedrig` |
 | `faellig` | Nur bei vereinbartem Termin setzen |
 | `pull_request` | URL des zugehörigen Code-PRs; bis zu dessen Erstellung leer; bei mehreren PRs Links im Text ergänzen |
@@ -107,7 +113,7 @@ Vorgesehene Ansichten derselben `Todos.base`:
 
 Alle Ansichten behalten die Grundfilter auf Ordner `tasks`, Projekt und Typ sowie die Gruppierung nach `status`. Persönliche Ansichten zeigen auch erledigte Aufgaben; für die Tagesarbeit kann zusätzlich nach offenen Zuständen gefiltert werden. Aufgaben erscheinen nach ihrem Inhalt und ihrer Zuordnung, unabhängig vom geöffneten Codebranch.
 
-Die neuen Eigenschaften und Ansichten sind mit diesem Konzept festgelegt. Die bestehende Vorlage und Base wurden bei Erstellung dieses Dokuments noch nicht umgestellt; die Anleitung enthält die einmalige Einrichtung. Bestehende Aufgaben werden dabei ergänzt. Die vorhandene Aufgabe `README.md updaten.md` hat die Priorität `Gering`; diese wird bei der Umstellung zu `Niedrig` vereinheitlicht, ihre Zuständigkeit bleibt erhalten.
+Die Eigenschaften und Ansichten sind mit diesem Konzept festgelegt. Vorlage und Base wurden inzwischen erweitert; die Anleitung beschreibt die Einrichtung und die Aufgaben enthalten den aktuellen Bearbeitungsstand. Bereich, Branch und tatsächliche Verantwortlichkeit werden pro Aufgabe gepflegt.
 
 ## 5. Status und Definition of Done
 
@@ -134,7 +140,7 @@ Für Code gilt zusätzlich: Änderungen bauen, passende vorhandene Prüfungen la
 7. **Abschließen:** Reviewer bestätigt das Ergebnis. Code-PR mit `Create a merge commit` nach `main` übernehmen. Danach Aufgabe mit Reviewnachweis auf `Erledigt` setzen und pushen. Bei Organisationsaufgaben reicht der geprüfte, gepushte Dokumentationsstand.
 8. **Nächste Aufgabe vorbereiten:** Beide Entwicklungsbranches übernehmen den aktuellen `origin/main` spätestens vor ihrer nächsten Codeaufgabe. Bei direkt benötigten Schnittstellenänderungen erfolgt dies sofort.
 
-Ein PR enthält eine zusammenhängende Aufgabe oder ein gemeinsam vereinbartes Paket. Solange ein PR auf `backend` oder `frontend` offen ist, werden keine unabhängigen Folgeaufgaben auf diesem Branch begonnen: Jeder weitere Commit würde sonst ebenfalls Teil dieses PRs.
+Ein PR enthält eine zusammenhängende Aufgabe oder ein gemeinsam vereinbartes Paket. Solange ein PR auf `backend/main` oder `frontend` offen ist, werden keine unabhängigen Folgeaufgaben auf diesem Branch begonnen: Jeder weitere Commit würde sonst ebenfalls Teil dieses PRs.
 
 ## 7. Zusammenarbeit zwischen Backend und Frontend
 
@@ -142,13 +148,13 @@ Die vereinbarte API steht im Vault, zunächst in [[03 Lösungskonzept]]. Für je
 
 Bei einem Feature über beide Komponenten werden getrennte Backend- und Frontendaufgaben angelegt und gegenseitig verlinkt. Eine Integrationsaufgabe beschreibt den gemeinsamen Abnahmetest. Das Frontend darf mit vereinbarten Beispieldaten beginnen; ein Mock allein erfüllt die Integration nicht.
 
-Änderungen aus dem anderen Bereich kommen über `main`: zuerst dessen geprüften PR mergen, dann im eigenen Codebranch `origin/main` mergen. Direkte routinemäßige Merges zwischen `backend` und `frontend` entfallen. Dadurch bleibt klar, welche Änderungen gemeinsam geprüft wurden.
+Änderungen aus dem anderen Bereich kommen über `main`: zuerst dessen geprüften PR mergen, dann im eigenen Codebranch `origin/main` mergen. Direkte routinemäßige Merges zwischen `backend/main` und `frontend` entfallen. Dadurch bleibt klar, welche Änderungen gemeinsam geprüft wurden.
 
 ## 8. Synchronisation und Konflikte
 
 - Zu Arbeitsbeginn, vor Bearbeitung einer gemeinsamen Notiz und vor jedem Push synchronisieren. Nach veröffentlichten Status- oder Schnittstellenänderungen holt die andere Person den Stand vor ihrer nächsten abhängigen Tätigkeit.
 - Standard ist `git pull --ff-only` für den eigenen Remote-Branch. Der Befehl stoppt bei auseinanderlaufender Historie; er löst Konflikte nicht automatisch.
-- Auf `backend` und `frontend` integrieren wir gemeinsame neue Commits durch Merge, einschließlich `origin/main`. Veröffentlichte Entwicklungshistorie wird nicht rebased und nicht mit Force-Push überschrieben.
+- Auf `backend/main` und `frontend` integrieren wir gemeinsame neue Commits durch Merge, einschließlich `origin/main`. Veröffentlichte Entwicklungshistorie wird nicht rebased und nicht mit Force-Push überschrieben.
 - Auf `organisation/resources` dürfen ausschließlich eigene, noch nicht gepushte Commits mit `git pull --rebase` auf den aktuellen Remote-Stand gesetzt werden. Danach normal pushen. Diese Ausnahme hält häufige kleine Aufgabenänderungen übersichtlich.
 - Eine konkrete Aufgabennotiz wird vorrangig durch ihre verantwortliche Person gepflegt. Der Reviewer ergänzt den Reviewnachweis nach vorheriger Aktualisierung. Gemeinsame Konzepte werden vor gleichzeitiger Bearbeitung kurz abgestimmt.
 - Es laufen keine automatischen Git-Schreiboperationen im Hintergrund. Obsidian Git wird in dieser Arbeitsweise als Anzeige verwendet; Pull, Commit und Push erfolgen bewusst über das Terminal.
@@ -158,7 +164,7 @@ Bei einem Feature über beide Komponenten werden getrennte Backend- und Frontend
 
 `main` erhält Code ausschließlich über Pull Requests. Autor und Reviewer sind die beiden unterschiedlichen Teammitglieder. Die Person, die den PR erstellt hat, führt ihn nach Zustimmung zusammen; die Zustimmung und relevante Prüfungen sind im PR sichtbar.
 
-Für die dauerhaften Branches `backend` und `frontend` verwenden wir **Merge Commits**, keinen Squash- oder Rebase-Merge. Damit bleibt die gemeinsam verwendete Historie erhalten. Nach dem Merge werden die Branches weiterverwendet und nicht gelöscht. Eine GitHub-Einstellung oder Schutzregel, die dies erzwingt, ist damit noch nicht eingerichtet.
+Für die dauerhaften Branches `backend/main` und `frontend` verwenden wir **Merge Commits**, keinen Squash- oder Rebase-Merge. Damit bleibt die gemeinsam verwendete Historie erhalten. Nach dem Merge werden die Branches weiterverwendet und nicht gelöscht. Die technische Erzwingung wird nach [[GitHub - Branch Rules und CI-CD Walkthrough]] eingerichtet und separat abgenommen; diese Dokumentation allein aktiviert keine Regel.
 
 Kleine Aufgaben- und Statusänderungen gehen direkt auf `organisation/resources`. Größere Konzept- und Schnittstellenänderungen brauchen die dokumentierte Zustimmung der anderen Person, bevor sie als erledigt gelten. Im Organisationsbranch werden nur Vaultdateien und unmittelbar dafür nötige Repositorykonfiguration geändert.
 
@@ -170,7 +176,7 @@ Die Anleitung wird in dieser Reihenfolge umgesetzt:
 
 1. Bestehende lokale Änderungen sichern und vorhandene Worktrees prüfen.
 2. Remote-Referenzen aktualisieren und Organisationsordner fest zuordnen.
-3. Bestehenden Backendbranch als Worktree öffnen; Frontendbranch einmalig von `origin/main` anlegen bzw. einen inzwischen vorhandenen übernehmen.
+3. Bestehende dauerhafte Branches `backend/main` und `frontend` als Codeworktrees verwenden; bereits eingerichtete Worktrees übernehmen.
 4. Obsidian und VS Code auf die richtigen Ordner ausrichten.
 5. Lokale Obsidian-Layoutdateien aus der Versionsverwaltung nehmen und den Backend-Buildordner auf dem Backendbranch bereinigen.
 6. Vorlage, vorhandene Aufgaben und Boardansichten entsprechend diesem Konzept ergänzen.
