@@ -2,12 +2,14 @@ use std::sync::Arc;
 
 use axum::{
     Router,
-    routing::{get, post},
+    routing::{get, post, put},
 };
 use tokio::net::TcpListener;
 
 use crate::{
     http::routes::{
+        link_routes::{create_link, delete_link, get_links},
+        note_routes::{delete_note, get_note, save_note},
         profile_routes::{create_profile, get_profile, get_profiles, update_profile},
         schedule_routes::{get_day, get_week},
     },
@@ -24,7 +26,19 @@ impl HttpServer {
             .route("/profiles/{id}", get(get_profile).put(update_profile))
             .route("/profiles/{id}/schedule/day", get(get(get_day)))
             .route("/profiles/{id}/schedule/week", get(get_week))
-            .route("/profiles/{id}/stations", get(|| async {}))
+            .route("/profiles/{id}/subjects", get(|| async {}))
+            .route(
+                "/profiles/{id}/subjects/{subject_id}/links",
+                get(get_links).post(create_link),
+            )
+            .route(
+                "/profiles/{id}/links/{link_id}",
+                put(create_link).delete(delete_link),
+            )
+            .route(
+                "/profiles/{id}/subjects/{subject_id}/notes",
+                get(get_note).put(save_note).delete(delete_note),
+            )
             .with_state(state)
     }
 
