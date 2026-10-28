@@ -7,7 +7,10 @@ use axum::{
 use tokio::net::TcpListener;
 
 use crate::{
-    http::routes::profile_routes::{create_profile, get_profile, get_profiles, update_profile},
+    http::routes::{
+        profile_routes::{create_profile, get_profile, get_profiles, update_profile},
+        schedule_routes::{get_day, get_week},
+    },
     storage::state::AppState,
 };
 
@@ -19,9 +22,9 @@ impl HttpServer {
             .route("/", get(|| async { "Dashboard API by Kristian & Julian" }))
             .route("/profiles", post(create_profile).get(get_profiles))
             .route("/profiles/{id}", get(get_profile).put(update_profile))
-            .route("/subjects", get(|| async {}))
-            .route("/schedule", get(|| async {}))
-            .route("/stations", get(|| async {}))
+            .route("/profiles/{id}/schedule/day", get(get(get_day)))
+            .route("/profiles/{id}/schedule/week", get(get_week))
+            .route("/profiles/{id}/stations", get(|| async {}))
             .with_state(state)
     }
 

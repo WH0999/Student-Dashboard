@@ -4,6 +4,7 @@ use crate::lectures::lecture::Lecture;
 
 pub const URL: &str = "https://api.dhbw.app/rapla";
 
+#[derive(Clone)]
 pub struct RaplaClient {
     client: Client,
 }
