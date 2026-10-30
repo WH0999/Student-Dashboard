@@ -2,7 +2,7 @@
 projekt: Student Dashboard
 typ: Aufgabe
 phase: "[[05 Iterativer Entwicklungszyklus]]"
-status: In Arbeit
+status: Backlog
 verantwortlich:
   - Kristian
 prioritaet: Mittel
@@ -46,7 +46,8 @@ Ersten durchgängigen Lesezugriff von React über Preload und Electron Main auf 
 - Verbindungsentscheidung für diesen Durchlauf: React → Preload → Electron Main → `http://127.0.0.1:8081/profiles`. Dadurch ist keine CORS-Änderung am Backend erforderlich.
 - Umfang dieses Schrittes: Profile lesen und auswählen. Profilerstellung, Tagesplan, echte Statusberechnung und automatischer Backendstart folgen separat.
 - Bestehende Änderungen an Obsidian-Einstellungen und die unversionierte Phasendokumente-Patchdatei werden nicht bearbeitet.
-- Boardstatus bleibt bis Veröffentlichung eines PRs `In Arbeit`; lokale Prüfungen ersetzen weder Review noch Merge.
+- Vor der unten dokumentierten Unterbrechung stand die Aufgabe auf `In Arbeit`. Lokale Prüfungen ersetzen weder Veröffentlichung noch Review oder Merge.
+- 30.10.2026: Veröffentlichungsschritt vorübergehend zurückgestellt, um [[Frontend-Entwicklungsumgebung prüfen]] einschließlich des gemeldeten `npm ci`-Fehlers abzuschließen. Die Umsetzung ist lokal abgeschlossen und committed; die Karte wird während dieser Unterbrechung gemäß WIP-Regel im Backlog geführt.
 - 30.10.2026: Nutzer hat den lokalen Funktionstest nach Start von Backend und Electron bestätigt.
 - 30.10.2026: Auf Nutzerwunsch einen Feature-Branch `codex/profile-api-integration` vom Frontend-Stand `c161127` erstellt. Ziel für eine spätere Übernahme ist `frontend`; noch kein Merge erfolgt.
 
@@ -82,4 +83,4 @@ Die ausgewählte Profil-ID an die Stundenplan-Kachel weitergeben und `GET /profi
 - Auswahl ist bislang nur im Dashboard-State gespeichert. Erneutes Laden setzt die Auswahl zurück; nach App-Neustart wird erneut ausgewählt.
 - Profilanlage ist noch nicht in der Oberfläche umgesetzt.
 - Statusleiste, Datum und Wetter verwenden weiterhin Beispieldaten.
-- Code ist in den vier oben aufgeführten lokalen Commits gesichert. Push, PR, Review und Merge stehen aus; deshalb weiterhin `In Arbeit`.
+- Code ist in den vier oben aufgeführten lokalen Commits gesichert. Push, PR, Review und Merge stehen aus; Veröffentlichung während der Installationsprüfung zurückgestellt, deshalb aktuell `Backlog`.
