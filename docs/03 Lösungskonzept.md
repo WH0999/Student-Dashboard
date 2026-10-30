@@ -50,6 +50,10 @@ flowchart LR
 
 Die Datenbank liegt derzeit als `dashboard.db` relativ zum Arbeitsverzeichnis des Backendprozesses. Die Überführung in ein Benutzerverzeichnis, Rust-Bundling und Prozesssteuerung durch Electron gehören zur geplanten Auslieferung unter INT-004.
 
+## Sequenzdiagramm
+
+[[Sequenzdiagramm Tagesstundenplan]] beschreibt den implementierten Ablauf von der Profilauswahl über React, Electron Preload/IPC und die Rust-API bis zu SQLite und Rapla einschließlich Rückgabe und Fehleranzeige. **Prüfstand: 30.10.2026**, lokaler Frontend-Arbeitsstand auf `frontend` mit Basiscommit `b461f6a`. Dieser neuere Detailstand ergänzt den Architekturabschnitt vom 29.10.2026; eine Integration nach `main` wird damit nicht behauptet.
+
 ## ER-/Datenmodell erstellen
 
 Die vorhandene Zeichnung ist über [[ER-Modell]] erreichbar. Sie zeigt die fünf vorhandenen Tabellen, zeichnet aber die Fremdschlüssel von Links und Notizen zu `profiles` nicht ein. Das ergänzende Diagramm unten enthält diese Beziehungen. Für den tatsächlichen Datenbestand sind die Migrationen `0001_create_profiles.sql` und `0002_create_subjects.sql` in `backend/migrations/` maßgeblich.

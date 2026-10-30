@@ -1,0 +1,14 @@
+/* Apply only to notes with cssclasses: sequence-compact. */
+.sequence-compact {
+  --file-line-width: 100%;
+}
+
+.sequence-compact .mermaid {
+  overflow-x: auto;
+}
+
+.sequence-compact .mermaid svg {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
