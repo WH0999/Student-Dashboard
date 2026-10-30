@@ -1,11 +1,29 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
-import { API_CHANNELS, type ApiResult, type DashboardApi, type Profile } from '../shared/api'
+import {
+  API_CHANNELS,
+  type ApiResult,
+  type DashboardApi,
+  type Profile,
+  type Lecture
+} from '../shared/api'
 
 // Custom APIs for renderer
 const api: DashboardApi = {
   async getProfiles() {
     const result: ApiResult<Profile[]> = await ipcRenderer.invoke(API_CHANNELS.getProfiles)
+
+    if (!result.ok) throw new Error(result.error.message)
+    return result.data
+  },
+
+  async getDaySchedule(profileId, date) {
+    const result: ApiResult<Lecture[]> = await ipcRenderer.invoke(
+      API_CHANNELS.getDaySchedule,
+      profileId,
+      date
+    )
+
     if (!result.ok) throw new Error(result.error.message)
     return result.data
   }
