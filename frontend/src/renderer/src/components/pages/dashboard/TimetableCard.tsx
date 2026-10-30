@@ -1,5 +1,6 @@
 import { useEffect, useState, type JSX } from 'react'
 import type { Lecture } from '../../../../../shared/api'
+import { getScheduleDate } from '../../../utils/scheduleDate'
 import '../../../assets/TimetableCard.css'
 
 const timeFormatter = new Intl.DateTimeFormat('de-DE', {
@@ -24,8 +25,8 @@ interface TimetableCardProps {
 
 type ScheduleState =
   | { status: 'loading' }
-  | { status: 'success'; lectures: Lecture[] }
-  | { status: 'error'; message: string }
+  | { status: 'success'; requestKey: string; lectures: Lecture[] }
+  | { status: 'error'; requestKey: string; message: string }
 
 export function TimetableCard({ profileId }: TimetableCardProps): JSX.Element {
   const [state, setState] = useState<ScheduleState>({
@@ -33,16 +34,27 @@ export function TimetableCard({ profileId }: TimetableCardProps): JSX.Element {
   })
 
   const [now, setNow] = useState(() => Date.now())
+  const [attempt, setAttempt] = useState(0)
+  const date = getScheduleDate(now)
+  const requestKey = `${profileId}:${date}:${attempt}`
+  const currentState: ScheduleState =
+    state.status !== 'loading' && state.requestKey !== requestKey ? { status: 'loading' } : state
 
   useEffect(() => {
     if (profileId === null) return
 
-    const timer = window.setInterval(() => {
+    const refreshClock = (): void => {
       setNow(Date.now())
-    }, 1000)
+    }
+
+    const timer = window.setInterval(refreshClock, 1000)
+    window.addEventListener('focus', refreshClock)
+    document.addEventListener('visibilitychange', refreshClock)
 
     return () => {
       window.clearInterval(timer)
+      window.removeEventListener('focus', refreshClock)
+      document.removeEventListener('visibilitychange', refreshClock)
     }
   }, [profileId])
 
@@ -51,24 +63,18 @@ export function TimetableCard({ profileId }: TimetableCardProps): JSX.Element {
 
     let active = true
 
-    const today = new Date()
-    const date = [
-      today.getFullYear(),
-      String(today.getMonth() + 1).padStart(2, '0'),
-      String(today.getDate()).padStart(2, '0')
-    ].join('-')
-
     void window.api
       .getDaySchedule(profileId, date)
       .then((lectures) => {
         if (active) {
-          setState({ status: 'success', lectures })
+          setState({ status: 'success', requestKey, lectures })
         }
       })
       .catch((error: unknown) => {
         if (active) {
           setState({
             status: 'error',
+            requestKey,
             message:
               error instanceof Error ? error.message : 'Stundenplan konnte nicht geladen werden.'
           })
@@ -78,27 +84,47 @@ export function TimetableCard({ profileId }: TimetableCardProps): JSX.Element {
     return () => {
       active = false
     }
-  }, [profileId])
+  }, [profileId, date, requestKey])
+
+  function reloadSchedule(): void {
+    if (profileId === null) return
+
+    setState({ status: 'loading' })
+    setAttempt((previous) => previous + 1)
+  }
 
   return (
     <div className="dashboard-timetable dashboard-card">
-      <h2>Stundenplan</h2>
+      <div className="dashboard-timetable__header">
+        <h2>Stundenplan</h2>
+
+        <button
+          className="dashboard-timetable__reload"
+          type="button"
+          onClick={reloadSchedule}
+          disabled={profileId === null || currentState.status === 'loading'}
+        >
+          Aktualisieren
+        </button>
+      </div>
 
       {profileId === null && <p>Wähle ein Profil aus, um deinen Stundenplan anzuzeigen.</p>}
 
-      {profileId !== null && state.status === 'loading' && (
+      {profileId !== null && currentState.status === 'loading' && (
         <p role="status">Stundenplan wird geladen …</p>
       )}
 
-      {profileId !== null && state.status === 'error' && <p role="alert">{state.message}</p>}
+      {profileId !== null && currentState.status === 'error' && (
+        <p role="alert">{currentState.message}</p>
+      )}
 
       {profileId !== null &&
-        state.status === 'success' &&
-        (state.lectures.length === 0 ? (
+        currentState.status === 'success' &&
+        (currentState.lectures.length === 0 ? (
           <p>Heute sind keine Vorlesungen eingetragen.</p>
         ) : (
           <ul className="dashboard-timetable__list">
-            {state.lectures.map((lecture, index) => {
+            {currentState.lectures.map((lecture, index) => {
               const rooms = lecture.rooms
                 .map((room) => room.trim())
                 .filter((room) => room.length > 0)
