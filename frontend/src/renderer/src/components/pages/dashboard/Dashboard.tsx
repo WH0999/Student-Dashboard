@@ -17,7 +17,7 @@ export function DashboardPage(): JSX.Element {
       <ProfileSelector selectedProfileId={selectedProfileId} onSelect={setSelectedProfileId} />
 
       <div className="dashboard-page">
-        <TimetableCard />
+        <TimetableCard key={selectedProfileId ?? 'no-profile'} profileId={selectedProfileId} />
         <TasksCard />
         <NotesCard />
         <CommuteCard />

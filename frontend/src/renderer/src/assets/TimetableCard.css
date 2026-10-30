@@ -1,0 +1,94 @@
+.dashboard-timetable {
+  min-width: 0;
+  padding: 20px;
+  border-color: #dce3ed;
+  color: #0f172a;
+}
+
+.dashboard-timetable > h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.dashboard-timetable__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-timetable__lecture {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.dashboard-timetable__time {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dashboard-timetable__details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-timetable__subject {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.dashboard-timetable__rooms {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dashboard-timetable__lecturer {
+  margin: 4px 0 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .dashboard-timetable {
+    padding: 16px;
+  }
+
+  .dashboard-timetable__lecture {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+}
+
+.dashboard-timetable__lecture--active {
+  border-color: #007aff;
+  background-color: #e8f2ff;
+}
+
+.dashboard-timetable__badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #d5e7ff;
+  color: #0057b8;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
