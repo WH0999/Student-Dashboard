@@ -9,7 +9,7 @@ prioritaet: Mittel
 faellig:
 erstellt: 2026-10-30
 bereich: Frontend
-branch: frontend
+branch: frontend-day-schedule
 pull_request:
 tags:
   - aufgabe
@@ -29,8 +29,8 @@ Den dokumentierten Tagesstundenplan über die vorhandene Main-/Preload-Brücke l
 - [x] `getDaySchedule(profileId, date)` ist typisiert über Main/Preload verfügbar; Eingaben und Antworten werden geprüft.
 - [x] Ausgewähltes Profil und lokales Kalenderdatum bestimmen die Tagesabfrage.
 - [x] Uhrzeit, Fach, Räume und vorhandener Dozent werden angezeigt; fehlende optionale Angaben verständlich behandelt.
-- [ ] Ladezustand, fehlende Profilauswahl, freier Tag und Fehler sind unterscheidbar; alte Antworten überschreiben nach Profil-/Datumswechsel keine neuen Daten.
-- [ ] Passende Prüfungen einschließlich echtem Backend-Durchlauf dokumentiert.
+- [x] Ladezustand, fehlende Profilauswahl, freier Tag und Fehler sind unterscheidbar; alte Antworten überschreiben nach Profil-/Datumswechsel keine neuen Daten.
+- [x] Passende Prüfungen einschließlich echtem Backend-Durchlauf dokumentiert.
 - [ ] PR, Review und Übernahme nach `main` dokumentiert.
 
 ## Kleine Umsetzungsschritte
@@ -63,9 +63,13 @@ Der Nutzer hat `TimetableCard.css` angelegt, den Import ergänzt und das funktio
 
 Der Nutzer hat die Hervorhebung anhand von `Startzeit <= jetzt < Endzeit` implementiert. Der Code wurde gelesen und beide Typechecks sind erfolgreich. Ein separater Uhrzeit-State und ein beim Entfernen der Karte aufgeräumtes Ein-Sekunden-Intervall aktualisieren die Markierung; der vorhandene Abruf-Effect bleibt nur von der Profil-ID abhängig. Ein CSS-Modifier und der sichtbare Text `Jetzt` vermitteln den Zustand. Eine ausdrückliche manuelle Abnahme des Wechsels an einer Veranstaltungsgrenze steht noch aus. Sechs separat ausgeführte Prüfungen der Vergleichslogik bestätigen Start inklusive, Ende exklusive sowie äquivalente Zeitzonenangaben. Bei zeitlich überlappenden Vorlesungen erfüllt jede laufende Veranstaltung die Markierungsbedingung; eine Auswahlregel für die spätere einzelne Statusanzeige ist damit nicht festgelegt.
 
-Nächster kleiner Schritt ist eine Aktualisieren-Schaltfläche für die Tagesabfrage. Sie soll einen erneuten Abruf nach einem Fehler ermöglichen, ohne das Profil wechseln zu müssen. Diese Schaltfläche ist noch nicht implementiert.
+Der Nutzer hat die Aktualisieren-Schaltfläche ergänzt und ihre Funktion bestätigt. Der Code wurde gelesen und beide Typechecks sind erfolgreich. Ein zusätzlicher Versuchszähler startet den vorhandenen Abruf-Effect erneut; der Klick setzt die Karte auf den Ladezustand. Bei fehlendem Profil oder laufendem Abruf ist die Schaltfläche deaktiviert. Überschrift und Button besitzen einen gemeinsamen Kopfbereich. Die Uhrzeitaktualisierung bleibt unabhängig vom Versuchszähler.
 
-Ein automatisch aktualisierter Kalendertag bei über Mitternacht geöffneter Anwendung ist bislang nicht umgesetzt.
+Der Nutzer hat den manuellen Fehler-/Wiederherstellungsfall als bestanden bestätigt: eigenes Backend beenden, Aktualisieren klicken und Fehlermeldung erhalten; Backend im selben Arbeitsordner neu starten und über denselben Button wieder erfolgreich laden. Ein Profilwechsel war dafür nicht erforderlich. Diese Abnahme ist eine Benutzerbestätigung des beschriebenen manuellen Tests, kein neu ausgeführter automatisierter Test.
+
+Auf direkte Anweisung des Nutzers hat Codex den automatischen Tageswechsel implementiert. Die Hilfsfunktion `getScheduleDate` leitet das Abfragedatum aus dem laufenden Uhrzeit-State in `Europe/Berlin` ab. Nur ein verändertes Datum oder ein neuer Abrufversuch löst eine weitere Tagesabfrage aus; die Sekundenticks allein verursachen keine zusätzlichen API-Aufrufe. Fokus- und Sichtbarkeitswechsel aktualisieren die Uhr sofort und werden beim Entfernen der Karte aufgeräumt.
+
+Antworten tragen einen Schlüssel aus Profil-ID, Abfragedatum und Versuchszähler. Solange der gespeicherte Antwortschlüssel nicht zur aktuellen Anfrage passt, zeigt die Karte den Ladezustand und deaktiviert den Aktualisieren-Button. Dadurch werden Vortagsdaten unmittelbar ausgeblendet. Das vorhandene Effect-Cleanup ignoriert verspätete Antworten. Auch Fehlermeldungen gehören zur jeweiligen Anfrage und werden nicht auf einen anderen Tag übertragen.
 
 Vorlesungslinks und die automatische Statusberechnung sind zusätzliche Schritte. Die Statusanzeige muss später unabhängig vom in der Kachel ausgewählten Datum den aktuellen Stundenplan verwenden.
 
@@ -80,4 +84,27 @@ Vorlesungslinks und die automatische Statusberechnung sind zusätzliche Schritte
 - Tagesplanfunktion: frühere elf kontrollierte Clientprüfungen und erfolgreicher manueller Echtbackend-/UI-Test sind oben dokumentiert. Es wurde in diesem Vorbereitungsschritt kein weiterer Electron-Integrationstest gestartet.
 - Empfohlene Aufteilung: Main-/Preload-API, Stundenplan-Karte mit CSS und separater Doku-Commit. Der Nutzer erstellt die Commits selbst.
 
-Aktualisieren-Schaltfläche, automatischer Tageswechsel und vollständige Fehlerfall-/Barrierefreiheitsabnahme bleiben offen. Dieser Zwischencommit ist keine Fertigmeldung der gesamten Aufgabe.
+Zum Zeitpunkt des Zwischencommits waren Aktualisieren-Schaltfläche und automatischer Tageswechsel noch offen; beide wurden danach umgesetzt. Die vollständige Fehlerfall-/Barrierefreiheitsabnahme bleibt offen. Dieser Zwischencommit ist keine Fertigmeldung der gesamten Aufgabe.
+
+## Gesicherter Zwischenstand
+
+30.10.2026: Nutzer hat den Feature-Branch `frontend-day-schedule` angelegt und die Änderungen selbst committed. Der saubere Codeworktree steht auf diesem Branch und ist laut lokalem Remote-Tracking mit `origin/frontend-day-schedule` synchron.
+
+- `ca7ead3`: typisierte Tagesplan-API-Brücke.
+- `6707372`: Tagesplan-Karte einschließlich aktueller Vorlesungsmarkierung.
+- `7bb46db` auf `organisation/resources`: Boardfortschritt und Prüfergebnisse.
+
+Der ursprünglich vorgeschlagene Name mit `codex/` wird für diese Aufgabe nicht verwendet. Die danach ergänzte Aktualisieren-Schaltfläche, der automatische Tageswechsel und dessen Tests sind noch nicht committed. Ein PR oder Merge dieser Tagesplanfunktion ist noch nicht dokumentiert.
+
+## Prüfung des automatischen Tageswechsels
+
+30.10.2026, lokal auf `frontend-day-schedule`:
+
+- `npm run build`: erfolgreich, einschließlich beider Typechecks.
+- `npm run lint`: erfolgreich, ohne Fehler oder Warnungen.
+- `npm test`: 23 erfolgreiche Tests, davon 14 bestehende Profil-Clienttests und neun neue Tests der Kalenderdatumsfunktion. Abgedeckt sind Berliner Mitternacht in Sommer/Winter, Jahreswechsel, Schalttag, Herbst-Zeitumstellung und ein abweichender Eingabeoffset.
+- `npm run test:timetable`: erfolgreich in einer eigenen unsichtbaren Electron-Instanz mit kontrollierter Renderer-Uhr und simulierten HTTP-Antworten im Main-Prozess. Der tatsächliche Renderer-/Preload-/IPC-/HTTP-Clientpfad wird verwendet; weder das laufende Rust-Backend noch gespeicherte Nutzerprofile werden aufgerufen oder verändert.
+- Die sechs Electron-Szenarien prüfen: keine Tagesabfrage ohne Profil; korrektes Berliner Datum vor Mitternacht; keine wiederholten Abrufe bei Sekundenticks am selben Tag; genau einen neuen Abruf bei Mitternacht mit sofort ausgeblendeten Vortagsdaten; Datumskorrektur bei Fokus und Ignorieren einer verspäteten Vortagsantwort nach einem neuen Fehler; erfolgreicher erneuter Abruf eines leeren Tages.
+- Der Testlauf erfordert kein Warten auf echte Mitternacht und verstellt nicht die Systemuhr. Neue Testbefehle und Verhalten sind im Frontend-README dokumentiert. Die CI ruft den neuen Electron-Test noch nicht automatisch auf.
+
+Noch nicht durchgeführt: dedizierte Vergrößerungs-/Kontrast-/Screenreader-Abnahme und vollständige fachliche Review-/Main-Integration. Die Statusleiste verwendet weiterhin ihre bisherigen Beispieldaten.
