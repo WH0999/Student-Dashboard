@@ -95,6 +95,29 @@ validation. It stops only its own backend process and removes its test database.
 Existing profiles are never used or modified. These tests run locally; the current
 CI workflow does not invoke them yet.
 
+### Timetable date rollover
+
+The timetable derives its query date from the live clock in `Europe/Berlin`.
+Crossing midnight reloads the schedule. Responses are associated with their profile,
+date and retry attempt, so previous-day data is hidden while the new day loads.
+Window focus and visibility changes refresh the clock after returning to the app.
+
+`npm test` includes calendar-date checks for winter/summer midnight, year and leap-day
+boundaries and the autumn clock change. To test the actual UI and IPC path with a
+controlled clock and backend responses, run from the repository root:
+
+```bash
+npm --prefix frontend run build
+npm --prefix frontend run test:timetable
+```
+
+This test starts a hidden Electron window and mocks backend responses in its own
+Main process. It does not contact the running Rust backend or modify saved profiles.
+It checks automatic rollover, pending requests, stale responses, errors and retries,
+and verifies that the second timer does not cause repeated requests on the same day.
+
+### GitHub Actions
+
 GitHub Actions runs frontend and backend checks for pull requests
 targeting `main` and pushes to `main`. The required `CI gate` succeeds
 only when both `Frontend checks` and `Backend checks` succeed.

@@ -4,6 +4,7 @@ import { pathToFileURL } from 'url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { registerProfileHandlers } from './profiles-ipc'
+import { registerScheduleHandlers } from './schedule-ipc'
 
 function createWindow(): void {
   // Create the browser window.
@@ -24,6 +25,7 @@ function createWindow(): void {
       ? new URL(process.env['ELECTRON_RENDERER_URL']).href
       : pathToFileURL(join(__dirname, '../renderer/index.html')).href
   registerProfileHandlers(mainWindow, rendererUrl)
+  registerScheduleHandlers(mainWindow, rendererUrl)
 
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
