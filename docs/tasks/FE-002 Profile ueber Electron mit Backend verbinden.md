@@ -2,7 +2,7 @@
 projekt: Student Dashboard
 typ: Aufgabe
 phase: "[[05 Iterativer Entwicklungszyklus]]"
-status: Backlog
+status: Review
 verantwortlich:
   - Kristian
 prioritaet: Mittel
@@ -10,7 +10,7 @@ faellig:
 erstellt: 2026-10-30
 bereich: Frontend
 branch: codex/profile-api-integration
-pull_request:
+pull_request: https://github.com/WH0999/Student-Dashboard/pull/13
 tags:
   - aufgabe
   - api
@@ -83,4 +83,22 @@ Die ausgewählte Profil-ID an die Stundenplan-Kachel weitergeben und `GET /profi
 - Auswahl ist bislang nur im Dashboard-State gespeichert. Erneutes Laden setzt die Auswahl zurück; nach App-Neustart wird erneut ausgewählt.
 - Profilanlage ist noch nicht in der Oberfläche umgesetzt.
 - Statusleiste, Datum und Wetter verwenden weiterhin Beispieldaten.
-- Code ist in den vier oben aufgeführten lokalen Commits gesichert. Push, PR, Review und Merge stehen aus; Veröffentlichung während der Installationsprüfung zurückgestellt, deshalb aktuell `Backlog`.
+- [PR #13](https://github.com/WH0999/Student-Dashboard/pull/13) wurde nach `frontend` gemergt. Eine Übernahme nach `main` und die dokumentierte Abnahme durch die andere Person sind damit noch nicht nachgewiesen; die Karte bleibt auf `Review`.
+
+## Veröffentlichter PR
+
+Prüfstand 30.10.2026: PR #13 ist offen, kein Draft und noch nicht gemergt. Head ist `codex/profile-api-integration` bei `e4ac376`; Ziel ist `frontend`.
+
+Der Nutzer hat die drei UI-Commits inzwischen nach `frontend` gepusht. Der direkte GitHub-Branchvergleich und `git ls-remote` bestätigen `frontend` bei `c161127` und den Feature-Branch bei `e4ac376`: vier zusätzliche Commits, 20 geänderte Dateien und keine Rückstände gegenüber dem Zielbranch.
+
+Der bestehende PR #13 zeigte zunächst weiterhin sieben Commits und 24 Dateien bei Base-SHA `b11b312`. Die frühere Einschätzung, der vorgesehene PR-Umfang sei durch den Push bereits hergestellt, war falsch. GitHub hält bei bestehenden PRs den Base-Commit von der Erstellung fest; ein aktueller Branchvergleich kann deshalb vom PR-Diff abweichen. Dieses Verhalten ist in den GitHub Docs unter "Changing the base branch of a pull request" und "Differences between commits on compare and pull request pages" beschrieben.
+
+Der Nutzer hat die Base über die PR-Bearbeitung vorübergehend gewechselt und anschließend wieder auf `frontend` gesetzt. Die erneute GitHub-Abfrage am 30.10.2026 bestätigt jetzt auch für den PR selbst Base-SHA `c161127`, Head-SHA `e4ac376`, vier Commits und 20 geänderte Dateien. Der PR ist offen, kein Draft und laut GitHub konfliktfrei mergebar; ein Merge ist noch nicht erfolgt. Der vorgesehene PR-Umfang ist damit bestätigt. Nächster Schritt ist das Review durch die andere Person.
+
+Die PR-URL wurde im Board und als Anhang des Codex-Chats hinterlegt. Diese Umfangskontrolle ersetzt kein Code-Review und keine Zustimmung der anderen Person.
+
+## Übernahme nach frontend
+
+30.10.2026: Nutzer hat den Merge selbst durchgeführt. GitHub bestätigt PR #13 als gemergt mit Merge-Commit `dc95b06dc1dcadc600ff7608855c1999f4fc3089`. Der Frontend-Worktree steht auf `frontend` bei diesem Commit und ist mit `origin/frontend` synchron; der Codeworktree ist sauber. Es wird keine Übernahme nach `main` oder zusätzliche Reviewerzustimmung behauptet.
+
+Der nächste Entwicklungsschritt ist in [[FE-007 Tagesstundenplan fuer ausgewaehltes Profil anzeigen]] erfasst. Zunächst wird ausschließlich das gemeinsame TypeScript-Modell `Lecture` anhand des vorhandenen API-Vertrags angelegt.

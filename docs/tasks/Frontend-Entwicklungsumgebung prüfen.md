@@ -6,7 +6,7 @@ verantwortlich:
   - Kristian
 prioritaet: Mittel
 faellig:
-status: In Arbeit
+status: Review
 erstellt: 2026-10-25
 tags:
   - aufgabe
@@ -56,4 +56,4 @@ Der anschließende erfolgreiche `npm ci`-Lauf ist durch die vom Nutzer übermitt
 
 ## Nächster Schritt
 
-Alle lokalen Prüfpunkte sind erfüllt. Die ergänzten Nachweise im Organisationsbranch veröffentlichen und die dokumentierte Abnahme abschließen; bis dahin bleibt die Karte `In Arbeit`. Die separate Abhängigkeitsaufgabe ist keine erneut fehlgeschlagene Installation.
+Alle lokalen Prüfpunkte sind erfüllt. Die ergänzten Nachweise sind mit `6e1700d` auf `organisation/resources` veröffentlicht; dies wurde anhand des Remote-Tracking-Stands geprüft. Die Karte steht daher auf `Review`, die dokumentierte Abnahme durch die andere Person bleibt offen. Die laufende Entwicklung wird unter [[FE-007 Tagesstundenplan fuer ausgewaehltes Profil anzeigen]] fortgesetzt. Die separate Abhängigkeitsaufgabe ist keine erneut fehlgeschlagene Installation.
