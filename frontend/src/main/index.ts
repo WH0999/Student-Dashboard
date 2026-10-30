@@ -1,7 +1,9 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { app, shell, BrowserWindow } from 'electron'
 import { join } from 'path'
+import { pathToFileURL } from 'url'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import { registerProfileHandlers } from './profiles-ipc'
 
 function createWindow(): void {
   // Create the browser window.
@@ -16,6 +18,12 @@ function createWindow(): void {
       sandbox: false
     }
   })
+
+  const rendererUrl =
+    is.dev && process.env['ELECTRON_RENDERER_URL']
+      ? new URL(process.env['ELECTRON_RENDERER_URL']).href
+      : pathToFileURL(join(__dirname, '../renderer/index.html')).href
+  registerProfileHandlers(mainWindow, rendererUrl)
 
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
@@ -48,9 +56,6 @@ app.whenReady().then(() => {
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)
   })
-
-  // IPC test
-  ipcMain.on('ping', () => console.log('pong'))
 
   createWindow()
 
