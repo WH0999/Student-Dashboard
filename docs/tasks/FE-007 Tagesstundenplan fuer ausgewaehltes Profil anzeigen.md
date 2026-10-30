@@ -2,7 +2,7 @@
 projekt: Student Dashboard
 typ: Aufgabe
 phase: "[[05 Iterativer Entwicklungszyklus]]"
-status: In Arbeit
+status: Review
 verantwortlich:
   - Kristian
 prioritaet: Mittel
@@ -10,7 +10,7 @@ faellig:
 erstellt: 2026-10-30
 bereich: Frontend
 branch: frontend-day-schedule
-pull_request:
+pull_request: https://github.com/WH0999/Student-Dashboard/pull/14
 tags:
   - aufgabe
   - api
@@ -92,9 +92,12 @@ Zum Zeitpunkt des Zwischencommits waren Aktualisieren-Schaltfläche und automati
 
 - `ca7ead3`: typisierte Tagesplan-API-Brücke.
 - `6707372`: Tagesplan-Karte einschließlich aktueller Vorlesungsmarkierung.
+- `15a9e3f`: manuelle Aktualisierung und automatischer Tageswechsel.
+- `3a893b2`: automatisierte Tests und Dokumentation des Tageswechsels.
 - `7bb46db` auf `organisation/resources`: Boardfortschritt und Prüfergebnisse.
+- `b224cc9` auf `organisation/resources`: Fortschritt der Aktualisierungsfunktion und Tageswechsel-Prüfergebnisse.
 
-Der ursprünglich vorgeschlagene Name mit `codex/` wird für diese Aufgabe nicht verwendet. Die danach ergänzte Aktualisieren-Schaltfläche, der automatische Tageswechsel und dessen Tests sind noch nicht committed. Ein PR oder Merge dieser Tagesplanfunktion ist noch nicht dokumentiert.
+Der ursprünglich vorgeschlagene Name mit `codex/` wird für diese Aufgabe nicht verwendet. Alle vier Code-Commits sind veröffentlicht; der Nutzer hat [PR #14](https://github.com/WH0999/Student-Dashboard/pull/14) gegen `frontend` erstellt und anschließend selbst mit Merge-Commit `b461f6a` übernommen.
 
 ## Prüfung des automatischen Tageswechsels
 
@@ -108,3 +111,11 @@ Der ursprünglich vorgeschlagene Name mit `codex/` wird für diese Aufgabe nicht
 - Der Testlauf erfordert kein Warten auf echte Mitternacht und verstellt nicht die Systemuhr. Neue Testbefehle und Verhalten sind im Frontend-README dokumentiert. Die CI ruft den neuen Electron-Test noch nicht automatisch auf.
 
 Noch nicht durchgeführt: dedizierte Vergrößerungs-/Kontrast-/Screenreader-Abnahme und vollständige fachliche Review-/Main-Integration. Die Statusleiste verwendet weiterhin ihre bisherigen Beispieldaten.
+
+## PR und Review
+
+30.10.2026: Vor dem Merge bestätigte GitHub den vorgesehenen PR-Umfang von vier Commits und 14 geänderten Dateien. Base war `frontend` bei `dc95b06`, Head `frontend-day-schedule` bei `3a893b2`. Der PR ist mit dem Codex-Chat verknüpft.
+
+Der Nutzer hat den Merge selbst durchgeführt; GitHub bestätigt PR #14 als geschlossen und gemergt nach `frontend` mit Merge-Commit `b461f6ab36fb30b36a4f8f1eea7179ae9b55398a`. Eine gesonderte Reviewerzustimmung oder Integration nach `main` wird damit nicht behauptet. Bis zur dokumentierten Gesamtabnahme bleibt die Aufgabe auf `Review`.
+
+Der lokale Frontend-Worktree steht bei der Prüfung noch auf `frontend-day-schedule`; der lokale Branch `frontend` ist noch bei `dc95b06`. Vor dem nächsten Entwicklungsschritt auf `frontend` wechseln und diesen mit `git pull --ff-only origin frontend` aktualisieren. Anschließend die gemeinsame Datenbasis für Stundenplan-Karte und Statusanzeige in kleinen Schritten vorbereiten.
