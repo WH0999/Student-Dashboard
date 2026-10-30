@@ -11,5 +11,21 @@ body,
 }
 
 body {
+  background-color: rgba(225, 223, 223, 0.763);
   font-family: sans-serif;
+}
+
+.dashboard-page {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.dashboard-card {
+  background: white;
+  border: 1px solid gray;
+  border-color: grey;
+  border-radius: 10px;
+  padding: 10px;
 }

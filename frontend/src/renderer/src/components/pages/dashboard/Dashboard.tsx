@@ -1,18 +1,23 @@
-import { useState, type JSX } from 'react'
+import { LectureStatus } from '@renderer/components/LectureStatus'
+import { DashboardHeader } from './DashboardHeader'
+import { TimetableCard } from './TimetableCard'
+import { TasksCard } from './TasksCard'
+import { NotesCard } from './NotesCard'
+import { CommuteCard } from './CommuteCard'
 
-export function DashboardPage(): JSX.Element {
-  const [count, setCounter] = useState(0)
-
-  function handleClick(): void {
-    setCounter(count + 1)
-  }
+export function DashboardPage() {
 
   return (
-    <>
-      <h1>counter</h1>
-      <p>{count}</p>
+    <main>
+      <LectureStatus />
+      <DashboardHeader />
 
-      <button onClick={handleClick}>Klick Mich</button>
-    </>
+      <div className='dashboard-page'>
+        <TimetableCard />
+        <TasksCard />
+        <NotesCard />
+        <CommuteCard />
+      </div>
+    </main>
   )
 }
