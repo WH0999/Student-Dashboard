@@ -1,0 +1,85 @@
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 8px 20px 16px;
+  color: #0f172a;
+}
+
+.dashboard-header__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dashboard-header__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.dashboard-header__date,
+.dashboard-header__weather {
+  margin: 0;
+  color: #475569;
+  font-size: 16px;
+}
+
+.dashboard-header__weather {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-header__theme-button,
+.dashboard-header__settings-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dashboard-header__theme-button {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background-color: white;
+}
+
+.dashboard-header__settings-button {
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  font-size: 24px;
+}
+
+.dashboard-header__theme-button:hover,
+.dashboard-header__settings-button:hover {
+  background-color: #e8f0ff;
+}
+
+.dashboard-header__theme-button:focus-visible,
+.dashboard-header__settings-button:focus-visible {
+  outline: 2px solid #007aff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .dashboard-header__controls {
+    gap: 12px;
+  }
+}
