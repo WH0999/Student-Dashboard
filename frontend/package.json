@@ -10,6 +10,7 @@
     "lint": "eslint --cache .",
     "test": "node --test tests/*.test.mjs",
     "test:electron": "node tests/run-electron.mjs",
+    "test:timetable": "node tests/run-timetable.mjs",
     "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
     "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
     "typecheck": "npm run typecheck:node && npm run typecheck:web",
