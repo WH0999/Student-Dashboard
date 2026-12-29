@@ -46,8 +46,6 @@ flowchart LR
 
 `AppState` hält SQLite-Pool und Rapla-Client und wird über Axum-State an die Handler übergeben. Die Trennung ermöglicht Tests mit isolierter Datenbank. Der Rapla-Client ist bislang konkret eingebunden; erfolgreiche Anbieterantworten sind noch nicht über einen austauschbaren Testclient integriert geprüft.
 
-**Offene Integrationsentscheidung:** Die API hat keine CORS-Middleware; direkte Renderer-Abfragen über einen anderen Origin funktionieren daher nicht ohne weitere Einrichtung. Mögliche Lösungen sind eine kleine typisierte Main-/Preload-Brücke für die lokalen HTTP-Aufrufe oder eine gezielte CORS-/Proxy-Konfiguration. Der Verbindungsweg bleibt nach der Abstimmung ausdrücklich offen; die Grafik beschreibt kein bereits angebundenes Frontend. Eine pauschale Freigabe beliebiger Origins oder das Abschalten der Electron-Websicherheit ist nicht vorgesehen.
-
 Die Datenbank liegt derzeit als `dashboard.db` relativ zum Arbeitsverzeichnis des Backendprozesses. Die Überführung in ein Benutzerverzeichnis, Rust-Bundling und Prozesssteuerung durch Electron gehören zur geplanten Auslieferung unter INT-004.
 
 ## Sequenzdiagramm
@@ -81,7 +79,7 @@ Fächer werden über die abgeleitete Kurskennung gemeinsam genutzt; zwischen Pro
 
 Veranstaltungen werden als `Lecture` aus der externen Antwort gelesen, nach Tag bzw. ISO-Woche gefiltert und nicht als Stundenplan in SQLite gespeichert. Es gibt keine persistente Veranstaltungs-ID oder `subject_id` in der Veranstaltungsantwort.
 
-**Noch zu modellieren:** Aufgaben und Termine mit Profilbezug, Titel, Fälligkeit, Erledigungsstatus und optionaler Fachzuordnung; weitere Einstellungen sowie gegebenenfalls ein Stundenplan-Cache. Das Schema, die Löschregeln und die Migrationsfolgen dafür werden vor der Implementierung abgestimmt. Diese Tabellen sind noch nicht vorhanden.
+**Todo:** Aufgaben und Termine mit Profilbezug, Titel, Fälligkeit, Erledigungsstatus und optionaler Fachzuordnung; weitere Einstellungen sowie gegebenenfalls ein Stundenplan-Cache. Das Schema, die Löschregeln und die Migrationsfolgen dafür werden vor der Implementierung abgestimmt. Diese Tabellen sind noch nicht vorhanden.
 
 ## API-Endpunkte definieren
 
@@ -108,7 +106,7 @@ Profile speichern bereits Kurs und Heimathaltestellen-ID. Eine gesonderte Einste
 | PUT / DELETE | `/profiles/{id}/links/{link_id}` | Bestehenden Link ersetzen bzw. löschen |
 | GET / PUT / DELETE | `/profiles/{id}/subjects/{subject_id}/notes` | Einzelne Fachnotiz lesen, anlegen/ersetzen bzw. löschen |
 
-POST legt Profile und Links mit `201` an. Lesen und PUT liefern `200`, erfolgreiche DELETEs `204` ohne Inhalt. Die Notizroute liefert trotz pluralem Pfad genau ein Objekt je Profil/Fach-Paar; PUT ist hier ein Upsert mit `200` auch beim ersten Speichern. Linkänderungen verwenden die Link-ID, Notizoperationen die Fach-ID. PATCH ist nicht implementiert.
+POST legt Profile und Links mit `201` an. Lesen und PUT liefern `200`, erfolgreiche DELETEs `204` ohne Inhalt. Die Notizroute liefert trotz pluralem Pfad genau ein Objekt je Profil/Fach-Paar; PUT ist hier ein Upsert mit `200` auch beim ersten Speichern. Linkänderungen verwenden die Link-ID, Notizoperationen die Fach-ID.
 
 ### Antworten und Fehlerfälle
 
