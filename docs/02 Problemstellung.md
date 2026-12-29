@@ -59,11 +59,11 @@ Keines der fünf Must-Features ist damit bereits als vollständiger Desktopablau
 
 ## Nichtfunktionale Anforderungen definieren
 
-- **Bedienbarkeit:** Eine übersichtliche Oberfläche mit verständlichen Beschriftungen und per Tastatur erreichbaren Bedienelementen.
-- **Zuverlässigkeit:** API-Ausfälle verständlich anzeigen; lokal gespeicherte Notizen und Aufgaben bleiben nutzbar.
-- **Datenschutz:** Persönliche Einträge lokal speichern. Externe Dienste erhalten nur die für die jeweilige Abfrage benötigten Daten.
-- **Performance:** Lokal gespeicherte Inhalte sollen nach dem Öffnen der Ansicht innerhalb von zwei Sekunden erscheinen. Externe Abfragen zeigen einen Ladezustand.
-- **Wartbarkeit:** Oberfläche, Datenhaltung und API-Anbindungen getrennt aufbauen, damit Änderungen überschaubar bleiben.
+- **NF1 - Bedienbarkeit:** Eine übersichtliche Oberfläche mit verständlichen Beschriftungen und per Tastatur erreichbaren Bedienelementen.
+- **NF2 - Zuverlässigkeit:** API-Ausfälle verständlich anzeigen; lokal gespeicherte Notizen und Aufgaben bleiben nutzbar.
+- **NF3 - Datenschutz:** Persönliche Einträge lokal speichern. Externe Dienste erhalten nur die für die jeweilige Abfrage benötigten Daten.
+- **NF4 - Performance:** Lokal gespeicherte Inhalte sollen nach dem Öffnen der Ansicht innerhalb von zwei Sekunden erscheinen. Externe Abfragen zeigen einen Ladezustand.
+- **NF5 - Wartbarkeit:** Oberfläche, Datenhaltung und API-Anbindungen getrennt aufbauen, damit Änderungen überschaubar bleiben.
 
 Diese Punkte sind Abnahmeanforderungen, keine bereits gemessenen Ergebnisse. Die Zwei-Sekunden-Vorgabe gilt für lokal gespeicherte Inhalte; Testsystem, Datenmenge, Messbeginn beim Öffnen der Ansicht und Ergebnis werden bei der Prüfung protokolliert. Eine belastbare Messumgebung ist noch festzulegen. Externe Antwortzeiten werden getrennt bewertet und dürfen nicht das lokale Bearbeiten blockieren.
 
