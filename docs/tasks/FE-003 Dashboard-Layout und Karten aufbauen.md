@@ -51,5 +51,5 @@ Die Karten enthalten bisher nur Überschriften. Stundenplan, Aufgabenverwaltung,
 
 ## Status und nächster Schritt
 
-Die Implementierung ist lokal vorhanden und oben abgehakt. Die Karte liegt für die noch ausstehende Veröffentlichung und Abnahme im Backlog; es wird keine erneute Implementierung verlangt. Ohne veröffentlichten PR wird sie gemäß [[Zusammenarbeit mit Git und Obsidian - Konzept#5. Status und Definition of Done]] noch nicht als `Review` oder `Erledigt` geführt. Die aktuelle Bearbeitung konzentriert sich auf [[Frontend-Entwicklungsumgebung prüfen]].
+Die Implementierung ist lokal vorhanden und oben abgehakt. Die Karte liegt für die noch ausstehende Veröffentlichung und Abnahme im Backlog; es wird keine erneute Implementierung verlangt. Ohne veröffentlichten PR wird sie gemäß [[Git und Obsidian#5. Status und Definition of Done]] noch nicht als `Review` oder `Erledigt` geführt. Die aktuelle Bearbeitung konzentriert sich auf [[Frontend-Entwicklungsumgebung prüfen]].
 

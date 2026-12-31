@@ -14,7 +14,7 @@ tags:
 
 # Zusammenarbeit mit Git und Obsidian – Konzept
 
-Dieses Dokument legt die Arbeitsweise für unsere parallele Entwicklung fest. Die Befehle und Einrichtungsschritte stehen in [[Zusammenarbeit mit Git und Obsidian - Anleitung]]. Für Aufgabenstruktur und Board gilt ergänzend [[Kanban Konzept]]. Bei der Branch- und Synchronisationsstrategie gilt dieses Dokument.
+Dieses Dokument legt die Arbeitsweise für unsere parallele Entwicklung fest. Die Befehle und Einrichtungsschritte stehen in [[Git und Obsidian - Anleitung]]. Für Aufgabenstruktur und Board gilt ergänzend [[Kanban Konzept]]. Bei der Branch- und Synchronisationsstrategie gilt dieses Dokument.
 
 ## 1. Geprüfter Ausgangsstand
 
@@ -24,7 +24,7 @@ Stand der GitHub-Prüfung: **24.10.2026**. Repository: [WH0999/Student-Dashboard
 | --- | --- | --- |
 | `main` | React-/Electron-Projekt unter `frontend/`, gemeinsame `README.md` | Integrierter und geprüfter Entwicklungsstand |
 | `backend` | Stand von `main` plus Rust-Grundgerüst unter `backend/`; `main.rs` enthält bisher Hello World | Bestehender, dauerhaft verwendeter Backendbranch |
-| `organisation/resources` | Vault unter `docs/` mit Phasen, Konzepten, `Todos.base`, `templates/Task.md`, `tasks/` und Ressourcen; außerdem historischer Codebestand | Gemeinsame Aufgabenplanung und Projektdokumentation |
+| `organisation/resources` | Vault unter `docs/` mit Phasen, Konzepten, `Organisation/Todos.base`, `templates/Task.md`, `tasks/` und Ressourcen; außerdem historischer Codebestand | Gemeinsame Aufgabenplanung und Projektdokumentation |
 | `frontend` | Noch nicht vorhanden | Einmalig von aktuellem `origin/main` anlegen |
 
 Der Backendbranch liegt einen Commit, der Organisationsbranch neun Commits vor dem geprüften `main`; beide enthalten dessen aktuellen Stand. Geprüfte Commitstände: `main` = `2e01cc0`, `backend` = `4225e0c`, `organisation/resources` = `1b84f53`.
@@ -34,7 +34,7 @@ Weitere Feststellungen:
 - GitHub lieferte keine bestehenden Pull Requests zurück. Im geprüften Dateibaum liegt keine GitHub-Actions-Workflowdatei.
 - Die Branchliste kennzeichnet die drei vorhandenen Branches als ungeschützt. Die unten definierten Reviewregeln sind Teamregeln; ihre technische Erzwingung wurde nicht eingerichtet oder geprüft.
 - Der Backendbranch versioniert bereits Dateien aus `backend/target/`. Vor seinem ersten Merge nach `main` werden diese aus der Versionsverwaltung genommen.
-- Der Vault versioniert `docs/.obsidian/workspace.json`. Diese lokale Layoutdatei wird künftig nicht gemeinsam gepflegt.
+- Der Ordner `docs/.obsidian/` bleibt lokal.
 - Obsidian Git ist installiert; automatische Pulls, Commits und Pushes sind derzeit deaktiviert. `limitToVault` ist derzeit `false`.
 - Lokal fehlte die Referenz `origin/backend`, obwohl der Branch auf GitHub existiert. Vor der Einrichtung ist deshalb ein `git fetch origin` nötig.
 
@@ -44,7 +44,7 @@ Diese Bestandsaufnahme beschreibt den Zeitpunkt der Prüfung. Spätere Änderung
 
 Die Bestandsaufnahme oben bleibt als historischer Prüfstand erhalten. Inzwischen existieren `backend/main`, `backend/http`, `backend/profiles`, `frontend`, `main` und `organisation/resources`. Kristian hat `backend/main` als dauerhaften Backendbranch und GitHub Pro bestätigt. Die laufenden Arbeitsregeln unten verwenden deshalb `backend/main`; ein zusätzlicher Branch `backend` wird nicht angelegt.
 
-Die aktuelle GitHub-Prüfung meldet alle sechs Branches als ungeschützt und eine leere Ruleset-Liste. Branch Rules, Pflichtchecks und Desktop-Auslieferung werden in [[CI-CD - Konzept]] und [[GitHub - Branch Rules und CI-CD Walkthrough]] konkretisiert. Diese Ergänzung dokumentiert die geplante Einführung, keine bereits aktivierten Regeln. Aufgaben und Board wurden inzwischen ergänzt; aktuelle Implementierungsstände stehen in den jeweiligen Aufgaben.
+Die aktuelle GitHub-Prüfung meldet alle sechs Branches als ungeschützt und eine leere Ruleset-Liste. Branch Rules, Pflichtchecks und Desktop-Auslieferung werden in [[CI-CD Konzept]] und [[GitHub - Branch Rules und CI-CD Walkthrough]] konkretisiert. Diese Ergänzung dokumentiert die geplante Einführung, keine bereits aktivierten Regeln. Aufgaben und Board wurden inzwischen ergänzt; aktuelle Implementierungsstände stehen in den jeweiligen Aufgaben.
 
 ## 2. Grundentscheidung: ein Repository, getrennte Arbeitsordner
 
@@ -79,7 +79,7 @@ Wir mergen `organisation/resources` weder in `backend/main`, `frontend` noch in 
 
 ## 4. Aufgabenmodell und persönliche Ansichten
 
-Eine Aufgabe entspricht einer Markdown-Datei direkt unter `docs/tasks/`. Checklisten darin sind Unteraufgaben. `Todos.base` zeigt dieselben Dateien; es gibt keine zweite Statuspflege in GitHub Issues oder Projects. GitHub dient für Code, Pull Requests und Reviews.
+Eine Aufgabe entspricht einer Markdown-Datei direkt unter `docs/tasks/`. Checklisten darin sind Unteraufgaben. `Organisation/Todos.base` zeigt dieselben Dateien; es gibt keine zweite Statuspflege in GitHub Issues oder Projects. GitHub dient für Code, Pull Requests und Reviews.
 
 Für neue Aufgaben gilt:
 
@@ -100,7 +100,7 @@ Jede Aufgabe beschreibt Ziel, Abnahmekriterien und bei Bedarf Abhängigkeiten. F
 
 Die konkrete Personenzuordnung zu Backend und Frontend wird pro Aufgabe festgelegt. Aus dem Branchbestand wird keine bisher nicht vereinbarte Rollenverteilung abgeleitet.
 
-Vorgesehene Ansichten derselben `Todos.base`:
+Vorgesehene Ansichten derselben `Organisation/Todos.base`:
 
 | Ansicht | Zusätzlicher Filter |
 | --- | --- |
@@ -168,7 +168,7 @@ Für die dauerhaften Branches `backend/main` und `frontend` verwenden wir **Merg
 
 Kleine Aufgaben- und Statusänderungen gehen direkt auf `organisation/resources`. Größere Konzept- und Schnittstellenänderungen brauchen die dokumentierte Zustimmung der anderen Person, bevor sie als erledigt gelten. Im Organisationsbranch werden nur Vaultdateien und unmittelbar dafür nötige Repositorykonfiguration geändert.
 
-Lokale Layoutdateien, Zugangsdaten, Abhängigkeiten und Buildausgaben gehören nicht in fachliche Commits. Gemeinsam benötigte Obsidian-Konfiguration wie die Vorlagenordner-Einstellung bleibt versioniert.
+Lokale Layoutdateien, Zugangsdaten, Abhängigkeiten und Buildausgaben gehören nicht in fachliche Commits. Den Vorlagenordner `templates` richtet jede Person lokal ein.
 
 ## 10. Einführung und Umsetzungsgrenze
 

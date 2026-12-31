@@ -18,6 +18,8 @@ Das Student Dashboard zeigt Studierenden den heutigen Rapla-Stundenplan für ihr
 
 Die Projektdokumentation liegt im Branch [`organisation/resources`](https://github.com/WH0999/Student-Dashboard/tree/organisation/resources/docs). Für die verlinkte Ansicht in Obsidian den Ordner `docs` dieses Branches als Vault öffnen.
 
+Die Einstellungen unter `docs/.obsidian/` bleiben lokal. Im Vault die Kernplugins **Vorlagen** und **Bases** aktivieren und `templates` als Vorlagenordner einstellen. Das Board liegt unter `Organisation/Todos.base`.
+
 ## Funktionsumfang
 
 | Funktion | Stand |
@@ -88,7 +90,7 @@ npm --prefix frontend run build
 npm --prefix frontend run test:timetable
 ```
 
-Der Tageswechseltest verwendet eine kontrollierte Uhr und simulierte HTTP-Antworten. Die [Testdokumentation](https://github.com/WH0999/Student-Dashboard/blob/organisation/resources/docs/Fachdokumente/04%20Testverfahren.md) trennt bisherige Ergebnisse von geplanten Abnahmetests. Die [CI-Konfiguration](https://github.com/WH0999/Student-Dashboard/blob/main/.github/workflows/ci.yml) beschreibt die automatischen Prüfungen auf `main`.
+Der Tageswechseltest verwendet eine kontrollierte Uhr und simulierte HTTP-Antworten. Die [Testdokumentation](https://github.com/WH0999/Student-Dashboard/blob/organisation/resources/docs/Fachdokumente/Testverfahren.md) trennt bisherige Ergebnisse von geplanten Abnahmetests. Die [CI-Konfiguration](https://github.com/WH0999/Student-Dashboard/blob/main/.github/workflows/ci.yml) beschreibt die automatischen Prüfungen auf `main`.
 
 ## Lokale Daten
 

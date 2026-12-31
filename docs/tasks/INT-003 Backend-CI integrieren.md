@@ -20,7 +20,7 @@ tags:
 
 ## Beschreibung
 
-Den vorgesehenen Backendstand über `backend/main` nach `main` bringen und gleichzeitig die Rust-Prüfungen verbindlich an `CI gate` anschließen. Grundlage: [[CI-CD - Konzept#5. Qualitätsprüfungen]]. Verantwortlichkeit vor Beginn setzen.
+Den vorgesehenen Backendstand über `backend/main` nach `main` bringen und gleichzeitig die Rust-Prüfungen verbindlich an `CI gate` anschließen. Grundlage: [[CI-CD Konzept#5. Qualitätsprüfungen]]. Verantwortlichkeit vor Beginn setzen.
 
 ## Fertig, wenn
 

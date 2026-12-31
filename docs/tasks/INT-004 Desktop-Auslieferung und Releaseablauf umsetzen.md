@@ -19,7 +19,7 @@ tags:
 
 ## Beschreibung
 
-Ein vollständiges, versioniertes Desktop-Paket einschließlich Rust-API aus einem erfolgreich geprüften Main-Commit erstellen. Vorschlag für den Start: Windows x64. Plattformumfang vor Umsetzung bestätigen und genau eine verantwortliche Person festlegen. Details: [[CI-CD - Konzept#7. Paketierung und lokale Laufzeit]] und [[CI-CD - Konzept#8. Releaseablauf]].
+Ein vollständiges, versioniertes Desktop-Paket einschließlich Rust-API aus einem erfolgreich geprüften Main-Commit erstellen. Vorschlag für den Start: Windows x64. Plattformumfang vor Umsetzung bestätigen und genau eine verantwortliche Person festlegen. Details: [[CI-CD Konzept#7. Paketierung und lokale Laufzeit]] und [[CI-CD Konzept#8. Releaseablauf]].
 
 ## Fertig, wenn
 

@@ -13,7 +13,7 @@ tags:
 
 # GitHub – Branch Rules und CI/CD Walkthrough
 
-Diese Anleitung setzt [[CI-CD - Konzept]] für `WH0999/Student-Dashboard` um. `backend/main` als dauerhafter Backendbranch und GitHub Pro sind durch Kristian bestätigt. Branch Rules und CI wurden am 28.10.2026 gemeinsam eingeführt und abgenommen. Die folgenden Einrichtungsschritte bleiben als nachvollziehbarer Ablauf erhalten; die Desktop-Auslieferung ist noch nicht umgesetzt.
+Diese Anleitung setzt [[CI-CD Konzept]] für `WH0999/Student-Dashboard` um. `backend/main` als dauerhafter Backendbranch und GitHub Pro sind durch Kristian bestätigt. Branch Rules und CI wurden am 28.10.2026 gemeinsam eingeführt und abgenommen. Die folgenden Einrichtungsschritte bleiben als nachvollziehbarer Ablauf erhalten; die Desktop-Auslieferung ist noch nicht umgesetzt.
 
 ## Abschlussstand am 28.10.2026
 
@@ -122,7 +122,7 @@ Im Implementierungs-PR anlegen:
 | Versionierte Node-Versionsdatei | Gemeinsam mit CI verwendete konkrete Node-Version |
 | `.github/dependabot.yml` | Gruppierte Updates für npm und GitHub Actions, soweit gewünscht |
 
-Die Jobbefehle und die Gatebedingungen stehen in [[CI-CD - Konzept#5. Qualitätsprüfungen]]. Die erste Einführungsstufe prüft zunächst das Frontend; der inzwischen eingeführte Backendjob gehört seit PR #11 ebenfalls zum Pflichtumfang. Das Gate muss jeden tatsächlich erforderlichen Job auswerten.
+Die Jobbefehle und die Gatebedingungen stehen in [[CI-CD Konzept#5. Qualitätsprüfungen]]. Die erste Einführungsstufe prüft zunächst das Frontend; der inzwischen eingeführte Backendjob gehört seit PR #11 ebenfalls zum Pflichtumfang. Das Gate muss jeden tatsächlich erforderlichen Job auswerten.
 
 Für die PR-Vorlage diese Inhalte vorsehen:
 
@@ -196,7 +196,7 @@ Für den jetzigen Stand werden noch keine Produktionssecrets oder Pflichtdeploym
 
 Für Release-Tags kann später ein eigenes **Tag ruleset** mit Muster `v*`, **Restrict updates** und **Restrict deletions** ohne regulären Bypass angelegt werden. **Restrict creations** bleibt aus, solange das Team Tags manuell erstellt. Die Regel schützt bestehende Versionen vor Verschieben/Löschen; sie prüft keine Versionssyntax, Main-Zugehörigkeit oder Freigabe.
 
-Ein optionales Environment `release` kann in Pro für Secrets und erlaubte Deploymentrefs verwendet werden. **Required reviewers** sind bei diesem privaten Pro-Repository keine verfügbare technische Zweitfreigabe; diese Grenze ist im [[CI-CD - Konzept#8. Releaseablauf]] berücksichtigt. Die erste Veröffentlichung bleibt deshalb eine bewusste Teamhandlung mit dokumentiertem Nachweis.
+Ein optionales Environment `release` kann in Pro für Secrets und erlaubte Deploymentrefs verwendet werden. **Required reviewers** sind bei diesem privaten Pro-Repository keine verfügbare technische Zweitfreigabe; diese Grenze ist im [[CI-CD Konzept#8. Releaseablauf]] berücksichtigt. Die erste Veröffentlichung bleibt deshalb eine bewusste Teamhandlung mit dokumentiertem Nachweis.
 
 ## 10. Einrichtung gemeinsam abnehmen
 

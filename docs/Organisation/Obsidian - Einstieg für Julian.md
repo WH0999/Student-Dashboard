@@ -42,8 +42,8 @@ Der zusätzliche Ordner liegt neben deinem bisherigen Projektordner. Deine vorha
 
 1. [Obsidian installieren](https://obsidian.md/download), falls es fehlt. Für das Kanbanboard Version 1.14 oder neuer verwenden.
 2. **Ordner als Vault öffnen** wählen und **`Student-Dashboard-Organisation/docs`** auswählen. Bei vorhandenem Organisationsworktree entsprechend dessen `docs` öffnen.
-3. Falls nach Community-Plugins gefragt wird, die enthaltenen Projektplugins zulassen. Unter **Einstellungen → Community-Plugins** muss **Git** aktiviert sein. Weitere Plugins sind nicht nötig.
-4. Links **`Todos.base`** öffnen und oben die Ansicht **Julian** auswählen.
+3. **Vorlagen** und **Bases** aktivieren. Den Vorlagenordner auf `templates` setzen. Bei Bedarf das Community-Plugin **Git** lokal installieren und wie in [[Git und Obsidian - Anleitung]] einrichten.
+4. Links **`Organisation/Todos.base`** öffnen und oben die Ansicht **Julian** auswählen.
 
 Vorlagen und Ansichten sind schon eingerichtet. Unter **Julian** erscheinen dir zugewiesene Aufgaben; unter **Alle Aufgaben** siehst du das gesamte Board. Eine leere persönliche Ansicht ist anfangs normal.
 

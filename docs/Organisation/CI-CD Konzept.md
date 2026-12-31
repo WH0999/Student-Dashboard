@@ -14,7 +14,7 @@ tags:
 
 # CI/CD – Konzept
 
-Dieses Konzept ergänzt [[Zusammenarbeit mit Git und Obsidian - Konzept]]. Die Einrichtung steht in [[GitHub - Branch Rules und CI-CD Walkthrough]]. Die Branch-Entscheidung `backend/main` und GitHub Pro wurden am 25.10.2026 von Kristian bestätigt. Branchschutz und CI wurden inzwischen eingeführt und abgenommen; die Desktop-Auslieferung bleibt ein eigener Umsetzungsschritt.
+Dieses Konzept ergänzt [[Git und Obsidian]]. Die Einrichtung steht in [[GitHub - Branch Rules und CI-CD Walkthrough]]. Die Branch-Entscheidung `backend/main` und GitHub Pro wurden am 25.10.2026 von Kristian bestätigt. Branchschutz und CI wurden inzwischen eingeführt und abgenommen; die Desktop-Auslieferung bleibt ein eigener Umsetzungsschritt.
 
 ## Umsetzungsstand am 28.10.2026
 

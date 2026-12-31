@@ -2,7 +2,7 @@
 
 ## 1. Ziel
 
-Die Tests prüfen, ob das Student Dashboard die Anforderungen aus [[02 Anforderungen]] erfüllt. Neben den normalen Anwendungsfällen werden fehlerhafte Eingaben, Ausfälle externer Dienste und die dauerhafte Speicherung persönlicher Daten geprüft.
+Die Tests prüfen, ob das Student Dashboard die Anforderungen aus [[Anforderungen]] erfüllt. Neben den normalen Anwendungsfällen werden fehlerhafte Eingaben, Ausfälle externer Dienste und die dauerhafte Speicherung persönlicher Daten geprüft.
 
 ## 2. Testarten
 

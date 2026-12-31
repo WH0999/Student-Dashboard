@@ -14,11 +14,11 @@ tags:
 
 # Zusammenarbeit mit Git und Obsidian – Anleitung
 
-Die Arbeitsregeln stehen in [[Zusammenarbeit mit Git und Obsidian - Konzept]]. Diese Anleitung setzt sie unter Windows mit PowerShell um. Befehle werden einzeln bzw. blockweise ausgeführt; bei einem Fehler wird der Ablauf angehalten und die Ursache geklärt.
+Die Arbeitsregeln stehen in [[Git und Obsidian]]. Diese Anleitung setzt sie unter Windows mit PowerShell um. Befehle werden einzeln bzw. blockweise ausgeführt; bei einem Fehler wird der Ablauf angehalten und die Ursache geklärt.
 
 **Lesereihenfolge:** Abschnitte 1–5 einmalig einrichten; Abschnitte 6–7 für die tägliche Arbeit verwenden; Abschnitt 9 bei Problemen aufschlagen. Abschnitt 10 dient zur gemeinsamen Abnahme der Einrichtung.
 
-**Aktualisierung am 25.10.2026:** `backend/main` ist der bestätigte dauerhafte Backendbranch; `frontend` existiert bereits. Bei Kristian sind Organisations- und Frontendworktree vorhanden, Vorlage und Board wurden erweitert. Julians bestehende Branches `backend/http` und `backend/profiles` vor der Integration gezielt prüfen. Nur noch fehlende Einrichtungsschritte ausführen. GitHub-Schutz und CI werden nach [[GitHub - Branch Rules und CI-CD Walkthrough]] eingeführt; das Zielkonzept steht in [[CI-CD - Konzept]]. Die Dokumentation aktiviert diese Einstellungen nicht.
+**Aktualisierung am 25.10.2026:** `backend/main` ist der bestätigte dauerhafte Backendbranch; `frontend` existiert bereits. Bei Kristian sind Organisations- und Frontendworktree vorhanden, Vorlage und Board wurden erweitert. Julians bestehende Branches `backend/http` und `backend/profiles` vor der Integration gezielt prüfen. Nur noch fehlende Einrichtungsschritte ausführen. GitHub-Schutz und CI werden nach [[GitHub - Branch Rules und CI-CD Walkthrough]] eingeführt; das Zielkonzept steht in [[CI-CD Konzept]]. Die Dokumentation aktiviert diese Einstellungen nicht.
 
 ## 1. Voraussetzungen und Ausgangsordner
 
@@ -48,7 +48,7 @@ Erwartet werden `organisation/resources` und als `origin` die URL des oben genan
 git switch organisation/resources
 ```
 
-Fachliche uncommittete Änderungen gezielt prüfen und committen oder separat sichern. Die aktuell veränderte `docs/.obsidian/workspace.json` ist eine Layoutdatei und wird in Abschnitt 4 behandelt; sie muss nicht in einen fachlichen Commit aufgenommen werden. Die folgenden Worktree-Erstellungen verändern diese Datei nicht.
+Fachliche uncommittete Änderungen gezielt prüfen und committen oder separat sichern. Lokale Obsidian-Einstellungen bleiben im ignorierten Ordner.
 
 Jetzt die Pfade für die folgenden Befehle setzen. Diese Variablen gelten in derselben PowerShell-Sitzung; bei einem neuen Terminal diesen Block im Organisationsordner erneut ausführen.
 
@@ -148,7 +148,7 @@ git worktree list
 ## 3. Obsidian und VS Code zuordnen
 
 1. In Obsidian **Ordner als Vault öffnen** wählen und `docs` innerhalb des Organisationsordners öffnen. Nicht den Repository-Hauptordner und keinen Codeworktree als Vault verwenden.
-2. `Todos.base` öffnen und neben dem Editor sichtbar lassen. Die Aufgaben werden ausschließlich in diesem Vault bearbeitet.
+2. `Organisation/Todos.base` öffnen und neben dem Editor sichtbar lassen. Die Aufgaben werden ausschließlich in diesem Vault bearbeitet.
 3. In VS Code den eigenen Codeordner öffnen: `Student-Dashboard-Backend` bzw. `Student-Dashboard-Frontend`.
 4. Für Aufgaben direkt in VS Code kann über **Datei → Ordner zum Arbeitsbereich hinzufügen** zusätzlich der `docs`-Ordner des Organisationsworktrees eingebunden werden. Bei Git-Aktionen dann bewusst das richtige Repository bzw. den richtigen Worktree auswählen.
 5. Im Terminal vor Änderungen bei Bedarf `git branch --show-current` prüfen. Das Obsidian-Terminal bzw. das für Aufgaben verwendete Terminal bleibt im Organisationsordner.
@@ -159,48 +159,11 @@ Keinen zweiten Team-Sync über Obsidian Sync, ein geteiltes OneDrive-Verzeichnis
 
 ## 4. Einmalige Bereinigung vor dem Regelbetrieb
 
-### 4.1 Lokales Obsidian-Layout aus der Versionsverwaltung nehmen
+### 4.1 Obsidian lokal einrichten
 
-Diese gemeinsame Änderung wird einmal von einer Person auf `organisation/resources` durchgeführt. Die andere übernimmt sie anschließend durch Pull. Obsidian vorher schließen, damit die Datei währenddessen nicht erneut geschrieben wird. Eigene fachliche Änderungen zuvor separat committen; für diesen Schritt sollen nur die Layoutänderung und bewusst vorgenommene Obsidian-Einstellungen offen sein.
+Git ignoriert den gesamten Ordner `docs/.obsidian/`. Vor dem ersten Pull mit dieser Umstellung Obsidian schließen und den Ordner außerhalb des Repositorys sichern. Beim Pull können die bislang versionierten Dateien aus der Arbeitskopie verschwinden. Danach bei Bedarf die gesicherten Einstellungen wiederherstellen.
 
-Im Organisationsordner:
-
-```powershell
-Set-Location $orgPath
-$layoutBackupPath = Join-Path ([System.IO.Path]::GetTempPath()) ('Student-Dashboard-workspace-' + [guid]::NewGuid().ToString() + '.json')
-Copy-Item -LiteralPath 'docs/.obsidian/workspace.json' -Destination $layoutBackupPath
-```
-
-Die Datei `.gitignore` im Repository-Hauptordner anlegen bzw. ergänzen. Vorhandene Regeln erhalten; diese beiden Zeilen hinzufügen:
-
-```gitignore
-/docs/.obsidian/workspace.json
-/docs/.obsidian/workspace-mobile.json
-```
-
-Danach die vorhandene Layoutdatei nur aus dem Git-Index nehmen; die Datei auf diesem Rechner bleibt erhalten:
-
-```powershell
-git rm --cached -- docs/.obsidian/workspace.json
-git add -- .gitignore
-```
-
-Falls die Einstellung aus Abschnitt 3 geändert wurde, zusätzlich gezielt aufnehmen:
-
-```powershell
-git add -- docs/.obsidian/plugins/obsidian-git/data.json
-```
-
-Anschließend:
-
-```powershell
-git diff --cached
-git commit -m "docs: keep Obsidian workspace layout local"
-git pull --rebase
-git push
-```
-
-Bei einem Konflikt nicht weiterpushen, sondern Abschnitt 9 verwenden. Die Sicherung liegt unter dem in `$layoutBackupPath` gespeicherten temporären Pfad. Auf dem zweiten Rechner ebenfalls vor dem ersten Pull Obsidian schließen und die eigene Layoutdatei extern sichern. Lokale Layoutänderungen nach der Sicherung mit `git restore -- docs/.obsidian/workspace.json` auf den letzten Commitstand setzen, dann aktualisieren. Beim Pull kann Git die bisher versionierte Layoutdatei entfernen. Nach dem Pull die eigene Sicherung zurück nach `docs/.obsidian/workspace.json` kopieren; sie ist nun ignoriert. Obsidian danach öffnen.
+Im Vault die Kernplugins **Vorlagen** und **Bases** aktivieren. Als Vorlagenordner `templates` wählen. Das Board liegt unter `Organisation/Todos.base`. Community-Plugins, Themes und CSS-Snippets werden lokal installiert.
 
 ### 4.2 Rust-Buildausgaben auf dem Backendbranch bereinigen
 
@@ -216,8 +179,7 @@ Andere Änderungen zunächst separat sichern oder committen. Die Root-`.gitignor
 
 ```gitignore
 /backend/target/
-/docs/.obsidian/workspace.json
-/docs/.obsidian/workspace-mobile.json
+.obsidian/
 ```
 
 Die Layoutregeln werden hier zusätzlich aufgenommen, weil die `.gitignore` des Organisationsbranches nicht in die Codebranches gemergt wird. Die Regeln erreichen das Frontend später über `main`.
@@ -282,7 +244,7 @@ Im Organisationsordner nur die tatsächlich geänderten Einrichtungsdateien aufn
 
 ```powershell
 Set-Location $orgPath
-git add -- docs/templates/Task.md docs/Todos.base 'docs/tasks/README.md updaten.md'
+git add -- docs/templates/Task.md docs/Organisation/Todos.base 'docs/tasks/README.md updaten.md'
 git diff --cached
 git commit -m "docs: configure shared task views and metadata"
 git pull --rebase
@@ -343,7 +305,7 @@ cargo check --manifest-path backend/Cargo.toml
 cargo test --manifest-path backend/Cargo.toml
 ```
 
-Der frühere Hello-World-Stand wurde inzwischen auf Backend-Arbeitsbranches um Profilstruktur und einen lokalen HTTP-Server erweitert. Maßgeblich ist der tatsächlich übernommene Stand auf `backend/main`; historische Umsetzung und offene Prüfungen stehen in den Backendaufgaben. Ein erfolgreicher Testlauf ohne Testfälle ersetzt keine Prüfung einer neu implementierten Funktion. Mit Einführung der Backend-CI gelten zusätzlich die festgelegte Toolchain, Lockfileprüfung und Clippy nach [[CI-CD - Konzept#5. Qualitätsprüfungen]]; lokal dann dieselben Prüfungen wie in CI ausführen.
+Der frühere Hello-World-Stand wurde inzwischen auf Backend-Arbeitsbranches um Profilstruktur und einen lokalen HTTP-Server erweitert. Maßgeblich ist der tatsächlich übernommene Stand auf `backend/main`; historische Umsetzung und offene Prüfungen stehen in den Backendaufgaben. Ein erfolgreicher Testlauf ohne Testfälle ersetzt keine Prüfung einer neu implementierten Funktion. Mit Einführung der Backend-CI gelten zusätzlich die festgelegte Toolchain, Lockfileprüfung und Clippy nach [[CI-CD Konzept#5. Qualitätsprüfungen]]; lokal dann dieselben Prüfungen wie in CI ausführen.
 
 Für Frontendänderungen beim ersten Einrichten im Frontendworktree:
 

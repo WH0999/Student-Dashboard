@@ -17,7 +17,7 @@ tags:
 
 Eine konkrete Aufgabe entspricht einer Markdown-Notiz unter `tasks/` im Vault. Die Phasennotizen bleiben unsere Gliederung; jede Aufgabe verweist über `phase` auf die passende Phase. Checklisten innerhalb einer Notiz sind Unteraufgaben und keine eigenen Karten.
 
-Die parallele Arbeit mit Entwicklungsbranches, Worktrees und Reviews ist in [[Zusammenarbeit mit Git und Obsidian - Konzept]] festgelegt. Die konkreten Einrichtungsschritte stehen in [[Zusammenarbeit mit Git und Obsidian - Anleitung]].
+Die parallele Arbeit mit Entwicklungsbranches, Worktrees und Reviews ist in [[Git und Obsidian]] festgelegt. Die konkreten Einrichtungsschritte stehen in [[Git und Obsidian - Anleitung]].
 
 ## Eigenschaften einer Aufgabe
 
@@ -38,7 +38,7 @@ Die Phasennotizen verwenden zusätzlich `reihenfolge` als Zahl. Ihr `status` bes
 
 ## Board und Ansichten
 
-`Todos.base` liegt bereits im Hauptordner des Vaults und filtert auf den Ordner `tasks/`, `projekt == "Student Dashboard"` und `typ == "Aufgabe"`.
+`Organisation/Todos.base` liegt bereits im Hauptordner des Vaults und filtert auf den Ordner `tasks/`, `projekt == "Student Dashboard"` und `typ == "Aufgabe"`.
 
 - **Kanban:** Nach der Texteigenschaft `status` gruppieren; Spalten manuell als **Backlog → Bereit → In Arbeit → Review → Erledigt** anordnen.
 - **Tabelle:** Dieselben Aufgaben mit Phase, Status, Verantwortlichen, Priorität und Fälligkeit anzeigen.
@@ -57,7 +57,7 @@ Die Vorlage liegt unter `templates/Task.md` und enthält bereits `typ: Aufgabe`,
 
 ## Nächster Schritt
 
-Vorlage, `Todos.base` und eine erste Aufgabe sind vorhanden. Als Nächstes werden Bereichs- und Personenansichten sowie die zusätzlichen Aufgabeneigenschaften nach [[Zusammenarbeit mit Git und Obsidian - Anleitung#5. Einmalig Aufgaben und Board vorbereiten]] eingerichtet.
+Vorlage, `Organisation/Todos.base` und eine erste Aufgabe sind vorhanden. Als Nächstes werden Bereichs- und Personenansichten sowie die zusätzlichen Aufgabeneigenschaften nach [[Git und Obsidian - Anleitung#5. Einmalig Aufgaben und Board vorbereiten]] eingerichtet.
 
 ## Quellen
 

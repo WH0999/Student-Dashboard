@@ -20,7 +20,7 @@ tags:
 
 ## Beschreibung
 
-Die erste Produktpipeline über den dauerhaften Frontendbranch nach `main` bringen. Grundlage: [[CI-CD - Konzept]] und [[GitHub - Branch Rules und CI-CD Walkthrough]]. Vor Beginn genau eine verantwortliche Person zuweisen und mit einer bereits laufenden Frontendaufgabe abstimmen.
+Die erste Produktpipeline über den dauerhaften Frontendbranch nach `main` bringen. Grundlage: [[CI-CD Konzept]] und [[GitHub - Branch Rules und CI-CD Walkthrough]]. Vor Beginn genau eine verantwortliche Person zuweisen und mit einer bereits laufenden Frontendaufgabe abstimmen.
 
 ## Fertig, wenn
 
