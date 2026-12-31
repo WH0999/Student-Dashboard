@@ -2,18 +2,18 @@ This document describes the implemented HTTP routes, their request and response 
 
 ## Contents
 
-- [Connection and conventions](#connection-and-conventions)
-- [Route overview](#route-overview)
-- [JSON models](#json-models)
-- [Service information](#service-information)
-- [Profiles](#profiles)
-- [Schedules](#schedules)
-- [Subjects](#subjects)
-- [Subject links](#subject-links)
-- [Subject notes](#subject-notes)
-- [Error handling](#error-handling)
-- [Frontend integration](#frontend-integration)
-- [Current limitations](#current-limitations)
+- [Connection and conventions](#Connection%20and%20conventions)
+- [Route overview](#Route%20overview)
+- [JSON models](#JSON%20models)
+- [Service information](#Service%20information)
+- [Profiles](#Profiles)
+- [Schedules](#Schedules)
+- [Subjects](#Subjects)
+- [Subject links](#Subject%20links)
+- [Subject notes](#Subject%20notes)
+- [Error handling](#Error%20handling)
+- [Frontend integration](#Frontend%20integration)
+- [Current limitations](#Current%20limitations)
 
 ## Connection and conventions
 
@@ -213,7 +213,7 @@ curl -X POST http://127.0.0.1:8081/profiles \
 
 **Success:** `201 Created`, one `Profile` object with trimmed values and a database-assigned ID, as in the list example. Read the ID from the body; the handler sets no `Location` header. Duplicate profiles are allowed; repeated POSTs create additional records.
 
-**Errors:** `400` malformed JSON; `413` oversized body; `415` missing/unsupported JSON content type; `422` missing/unknown/wrongly typed fields or blank values; `500` database failure. Profile errors use structured JSON; see [Error handling](#error-handling).
+**Errors:** `400` malformed JSON; `413` oversized body; `415` missing/unsupported JSON content type; `422` missing/unknown/wrongly typed fields or blank values; `500` database failure. Profile errors use structured JSON; see [Error handling](#Error%20handling).
 
 ### GET `/profiles/{id}`
 
