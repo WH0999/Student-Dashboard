@@ -44,30 +44,6 @@ npm install
 # Entwicklungsserver starten
 npm run dev
 ```
-
-## ⚙️ Konfiguration
-
-1. `.env`-Datei im Root-Verzeichnis anlegen:
-   ```env
-   DATABASE_URL=deine_datenbank_url
-   API_KEY=dein_api_key
-   ```
-2. Eigene API-Keys und Datenbankverbindungen eintragen.
-
-## 📁 Projektstruktur
-```
-student-dashboard/
-├── src/
-│ ├── components/ # Wiederverwendbare UI-Komponenten
-│ ├── pages/ # Seiten des Dashboards
-│ ├── services/ # API-Calls und externe Services
-│ ├── styles/ # Globale Styles
-│ └── utils/ # Hilfsfunktionen
-├── public/ # Statische Assets
-├── .env # Umgebungsvariablen (nicht committen!)
-├── package.json # Projektdependencies
-└── README.md # Diese Datei
-```
 ## 🗺️ Roadmap
 
 - [ ] Grundgerüst des Dashboards erstellen
