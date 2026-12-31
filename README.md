@@ -1,93 +1,95 @@
-# 🎓 Student Dashboard
+# Student Dashboard
 
-Ein zentrales Dashboard für Studierende, das Stundenplan, Vorlesungslinks, Rückweg-Infos, Notizen und anstehende Aufgaben übersichtlich zusammenführt.
+**Software Engineering · DHBW Mannheim · Kristian Kleinschmidt und Julian Mennenöh**
 
-## 🚀 Features
+Das Student Dashboard zeigt Studierenden den heutigen Rapla-Stundenplan für ihren Kurs. In der Desktop-App lässt sich ein gespeichertes Profil auswählen, der Tagesplan aktualisieren und die laufende Vorlesung erkennen. Der Plan wechselt um Mitternacht automatisch zum nächsten Tag.
 
-- **Stundenplan**: Anzeige von Fach, Raum, Dozent und Uhrzeit
-- **Vorlesungs-Links**: Schnellzugriff auf Moodle, GitHub und andere Ressourcen (individuell konfigurierbar)
-- **Rückweg-Planung**: Geeignete Bahnverbindungen nach Vorlesungsende
-- **Notizen**: Fachspezifisches Notizenfeld pro Veranstaltung
-- **Aufgaben & Termine**: Übersicht über Klausuren, Abgaben und weitere Fristen
+> **Entwicklungsstand vom 30.12.2026** · Für eine lokale Demonstration den Branch [`frontend`](https://github.com/WH0999/Student-Dashboard/tree/frontend) verwenden. Er enthält auch das Rust-Backend. Die Profilauswahl und die Tagesplankarte sind noch nicht in `main` integriert.
 
-## 🎯 Ziel
+## Einstieg für die Projektbewertung
 
-Studierenden einen strukturierten, personalisierbaren Überblick über den Studienalltag bieten und den Zugriff auf relevante Informationen vereinfachen.
+| Bereich | Was ist dort zu finden? |
+| --- | --- |
+| [Fachdokumente](https://github.com/WH0999/Student-Dashboard/tree/organisation/resources/docs/Fachdokumente) | Vision, Anforderungen NF1–NF5 und F1–F6, Use Cases und Testverfahren |
+| [Lösungskonzept](https://github.com/WH0999/Student-Dashboard/blob/organisation/resources/docs/03%20L%C3%B6sungskonzept.md) | Architektur, Datenmodell, Meilensteine und geplante Auslieferung |
+| [Tagesplan](https://github.com/WH0999/Student-Dashboard/blob/organisation/resources/docs/resources/Sequenzdiagramm%20Tagesstundenplan.md) | Anfrageweg von der Profilauswahl bis zur Rapla-Antwort |
+| [Backend auf main](https://github.com/WH0999/Student-Dashboard/tree/main/backend) | Rust-API, SQLite-Migrationen und Tests |
+| [Frontend](https://github.com/WH0999/Student-Dashboard/tree/frontend/frontend) | Electron, React und TypeScript mit [Profilauswahl](https://github.com/WH0999/Student-Dashboard/pull/13) und [Tagesplan](https://github.com/WH0999/Student-Dashboard/pull/14) |
 
-## 🛠️ Tech-Stack
+Die Projektdokumentation liegt im Branch [`organisation/resources`](https://github.com/WH0999/Student-Dashboard/tree/organisation/resources/docs). Für die verlinkte Ansicht in Obsidian den Ordner `docs` dieses Branches als Vault öffnen.
 
-- **Frontend**: React + Electron
-- **Backend**: Rust
-- **Datenbank**: SQLite
-- **APIs**: dhbw.app, DB-API, ...
-- **Weitere Tools**: git, vscode
+## Funktionsumfang
 
-> Hinweis: Tech-Stack nach euren tatsächlichen Entscheidungen anpassen.
+| Funktion | Stand |
+| --- | --- |
+| Lokale Profile | Die API kann Profile anlegen und ändern. In der App lassen sich vorhandene Profile auswählen. |
+| Stundenplan | Der heutige Plan zeigt Fach, Uhrzeit, Räume und Lehrpersonen, soweit geliefert. Die separate Statusleiste zeigt noch Beispieldaten. Freie Tageswahl und Live-Restzeit sind geplant. |
+| Fachlinks und Notizen | Die API speichert Links und eine Markdown-Notiz je Profil und Fach. Die Bedienoberflächen fehlen noch. |
+| Aufgaben und Termine | Fälligkeiten, optionale Fachzuordnung und Erledigungsstatus sind geplant. |
+| Heimfahrt | Das Profil speichert die Heimathaltestellen-ID. Die Auswahl und Anbindung eines Fahrplandienstes stehen aus. |
 
-## 📦 Installation
+## Lokal starten
 
-### Voraussetzungen
+Die Anleitung gilt für einen neuen Klon unter Windows mit PowerShell. Benötigt werden Git, Node.js 24.14.1 mit npm und Rust über rustup. Die Datei `backend/rust-toolchain.toml` legt Rust 1.99.1 fest. Port 8081 muss frei sein. Für aktuelle Veranstaltungen ist eine Internetverbindung erforderlich.
 
+### 1. Backend starten
 
-### Schritte
-
-```bash
-# Repository klonen
-git clone [https://github.com/](https://github.com/)wh/student-dashboard.git
-
-# In das Projektverzeichnis wechseln
-cd student-dashboard
-
-# Abhängigkeiten installieren
-npm install
-
-# Entwicklungsserver starten
-npm run dev
+```powershell
+git clone --branch frontend https://github.com/WH0999/Student-Dashboard.git
+Set-Location Student-Dashboard/backend
+cargo run --locked
 ```
 
-## ⚙️ Konfiguration
+Das Terminal geöffnet lassen. Beim Start legt die API die SQLite-Datei `dashboard.db` im Arbeitsverzeichnis an und führt die Migrationen aus. Für diesen Start sind weder eine eigene Datenbankinstallation noch eine `.env`-Datei erforderlich.
 
-1. `.env`-Datei im Root-Verzeichnis anlegen:
-   ```env
-   DATABASE_URL=deine_datenbank_url
-   API_KEY=dein_api_key
-   ```
-2. Eigene API-Keys und Datenbankverbindungen eintragen.
+### 2. Profil prüfen oder einmalig anlegen
 
-## 📁 Projektstruktur
+Ein zweites Terminal im geklonten Ordner `Student-Dashboard` öffnen. Sobald die API läuft, zeigt dieser Befehl die vorhandenen Profile.
+
+```powershell
+Invoke-RestMethod -Uri 'http://127.0.0.1:8081/profiles'
 ```
-student-dashboard/
-├── src/
-│ ├── components/ # Wiederverwendbare UI-Komponenten
-│ ├── pages/ # Seiten des Dashboards
-│ ├── services/ # API-Calls und externe Services
-│ ├── styles/ # Globale Styles
-│ └── utils/ # Hilfsfunktionen
-├── public/ # Statische Assets
-├── .env # Umgebungsvariablen (nicht committen!)
-├── package.json # Projektdependencies
-└── README.md # Diese Datei
+
+Bei einer neuen Datenbank ist die Liste leer. Das folgende Beispiel legt ein lokales Testprofil an. Für reale Veranstaltungen bei `course` die gültige Kurskennung des gewählten Standorts einsetzen.
+
+```powershell
+$profil = @{
+    name = 'Demo'
+    dhbw = 'Mannheim'
+    course = 'TINF26'
+    home_station_id = '8000244'
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8081/profiles' -ContentType 'application/json' -Body $profil
 ```
-## 🗺️ Roadmap
 
-- [ ] Grundgerüst des Dashboards erstellen
-- [ ] Stundenplan-Modul implementieren
-- [ ] Vorlesungs-Links integrieren
-- [ ] Rückweg-Planung (Bahn-API) anbinden
-- [ ] Notizen- und Aufgaben-Modul entwickeln
-- [ ] Benutzerauthentifizierung hinzufügen
-- [ ] UI/UX-Verbesserungen
-- [ ] Testing und Bugfixes
+### 3. Desktop-App öffnen
 
-## 👥 Team
+Im zweiten Terminal aus dem Projektstamm ausführen.
 
-- **Kristian Kleinschmidt**
-- **Julian Mennenöh**
+```powershell
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
 
-## 📄 Lizenz
+Im Electron-Fenster das Profil auswählen. Die Tagesplankarte unterscheidet einen vorlesungsfreien Tag von einem fehlgeschlagenen Abruf. Bei Verbindungsproblemen zuerst prüfen, ob die [lokale API](http://127.0.0.1:8081/) erreichbar ist.
 
-Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
+## Tests und Build
 
----
+Auf `frontend` nach der Installation aus dem Projektstamm ausführen. Für den Electron-Test des Tageswechsels zuerst das Frontend bauen.
 
-© 2026 Student Dashboard – Ein Projekt von Kristian Kleinschmidt und Julian Mennenöh
+```powershell
+Push-Location backend
+cargo test --locked
+Pop-Location
+npm --prefix frontend run lint
+npm --prefix frontend test
+npm --prefix frontend run build
+npm --prefix frontend run test:timetable
+```
+
+Der Tageswechseltest verwendet eine kontrollierte Uhr und simulierte HTTP-Antworten. Die [Testdokumentation](https://github.com/WH0999/Student-Dashboard/blob/organisation/resources/docs/Fachdokumente/04%20Testverfahren.md) trennt bisherige Ergebnisse von geplanten Abnahmetests. Die [CI-Konfiguration](https://github.com/WH0999/Student-Dashboard/blob/main/.github/workflows/ci.yml) beschreibt die automatischen Prüfungen auf `main`.
+
+## Lokale Daten
+
+Profile und persönliche Einträge liegen in SQLite. Das Backend ermittelt aus Standort und Kurs die Kennung für die externe Rapla-Abfrage über dhbw.app. Datenbankdateien und lokale Zugangsdaten gehören nicht ins Repository. Details stehen in der [HTTP-API-Dokumentation](https://github.com/WH0999/Student-Dashboard/blob/organisation/resources/docs/resources/Student%20Dashboard%20HTTP%20API.md).
